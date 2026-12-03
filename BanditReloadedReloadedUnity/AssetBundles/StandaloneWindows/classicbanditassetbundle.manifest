@@ -1,0 +1,26 @@
+ManifestFileVersion: 0
+CRC: 2334419557
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: d219868a25b9c9bb9fcb121a6fbec2d8
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: c21d61fe394c58399df3c6fb5c7c99b3
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: d219868a25b9c9bb9fcb121a6fbec2d8
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Resources/texLightsOutIcon.png
+- Assets/Resources/texClassicBanditIcon.png
+- Assets/Resources/texThermiteIcon.png
+- Assets/Resources/texSmokebombIcon.png
+- Assets/Resources/texBlastIcon.png
+Dependencies: []

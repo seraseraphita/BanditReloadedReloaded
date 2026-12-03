@@ -114,6 +114,10 @@ public class PrepLightsOut : BaseState
         }
         chargeEffect = null;
         _emh_chargeEffect = null;
+        if (this.crosshairOverrideRequest != null)
+        {
+            this.crosshairOverrideRequest.Dispose();
+        }
         base.OnExit();
     }
 

@@ -28,6 +28,7 @@ namespace BanditReloadedReloaded
                 body.bodyColor = ClassicBanditColor;
                 body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
                 body.subtitleNameToken = "CLASSICBANDIT_BODY_SUBTITLE";
+                body.portraitIcon = Assets.mainAssetBundle.LoadAsset<Texture>("texClassicBanditIcon");
             }
 
             ContentAddition.AddBody(ClassicBanditBodyPrefab);

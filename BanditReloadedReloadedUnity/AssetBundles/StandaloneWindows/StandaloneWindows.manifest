@@ -1,0 +1,7 @@
+ManifestFileVersion: 0
+CRC: 2038447729
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: classicbanditassetbundle
+      Dependencies: {}

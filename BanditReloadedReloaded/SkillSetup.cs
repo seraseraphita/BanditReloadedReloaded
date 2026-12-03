@@ -38,6 +38,7 @@ namespace BanditReloadedReloaded
             SkillDef blastDef = SkillDef.CreateInstance<SkillDef>();
             blastDef.skillName = "ClassicBanditBlast";
             ((ScriptableObject)blastDef).name = blastDef.skillName;
+            blastDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texBlastIcon");
             blastDef.skillNameToken = "CLASSICBANDIT_BLAST_NAME";
             blastDef.skillDescriptionToken = "CLASSICBANDIT_BLAST_DESC";
             blastDef.activationState = new SerializableEntityStateType(typeof(Blast));
@@ -77,6 +78,7 @@ namespace BanditReloadedReloaded
             SkillDef lightsoutDef = SkillDef.CreateInstance<SkillDef>();
             lightsoutDef.skillName = "ClassicBanditLightsOut";
             ((ScriptableObject)lightsoutDef).name = lightsoutDef.skillName;
+            lightsoutDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texLightsOutIcon");
             lightsoutDef.skillNameToken = "CLASSICBANDIT_LIGHTSOUT_NAME";
             lightsoutDef.skillDescriptionToken = "CLASSICBANDIT_LIGHTSOUT_DESC";
             lightsoutDef.activationState = new SerializableEntityStateType(typeof(PrepLightsOut));
@@ -116,6 +118,7 @@ namespace BanditReloadedReloaded
             SkillDef smokebombDef = SkillDef.CreateInstance<SkillDef>();
             smokebombDef.skillName = "ClassicBanditSmokebomb";
             ((ScriptableObject)smokebombDef).name = smokebombDef.skillName;
+            smokebombDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSmokebombIcon");
             smokebombDef.skillNameToken = "CLASSICBANDIT_SMOKEBOMB_NAME";
             smokebombDef.skillDescriptionToken = "CLASSICBANDIT_SMOKEBOMB_DESC";
             smokebombDef.activationState = new SerializableEntityStateType(typeof(Smokebomb));
@@ -155,6 +158,7 @@ namespace BanditReloadedReloaded
             SkillDef thermiteDef = SkillDef.CreateInstance<SkillDef>();
             thermiteDef.skillName = "ClassicBanditThermite";
             ((ScriptableObject)thermiteDef).name = thermiteDef.skillName;
+            thermiteDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texThermiteIcon");
             thermiteDef.skillNameToken = "CLASSICBANDIT_THERMITE_NAME";
             thermiteDef.skillDescriptionToken = "CLASSICBANDIT_THERMITE_DESC";
             thermiteDef.activationState = new SerializableEntityStateType(typeof(Thermite));

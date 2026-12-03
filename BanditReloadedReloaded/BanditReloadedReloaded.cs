@@ -4,7 +4,7 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//BIG TODOS: replace sounds with ror1/bandit1 sounds, add language files, get lobby pose working
+//BIG TODOS: replace sounds with ror1/bandit1 sounds, get lobby pose working
 namespace BanditReloadedReloaded
 {
 
@@ -19,14 +19,14 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.0.2";
+        public const string PluginVersion = "0.0.3";
 
-        // The Awake() method is run at the very start when the game is initialized.
         public void Awake()
         {
             Files.Init(Info);                          
             LanguageTokens.RegisterLanguageTokens();
             BanditProjectiles.Init();
+            Assets.Initialize();
             BanditSurvivor.Init();
             SkillSetup.Init(BanditSurvivor.ClassicBanditBodyPrefab);
 

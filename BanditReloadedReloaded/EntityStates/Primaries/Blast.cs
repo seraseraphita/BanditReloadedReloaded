@@ -47,7 +47,7 @@ public class Blast : BaseState
             bulletAttack.maxSpread = base.characterBody.spreadBloomAngle;
             bulletAttack.bulletCount = ((bulletCount > 0) ? ((uint)bulletCount) : 0u);
             bulletAttack.procCoefficient = 1f;
-            bulletAttack.damage = this.damageStat * 1.7f;
+            bulletAttack.damage = this.damageStat * 2.2f;
             bulletAttack.force = 1000;
             bulletAttack.falloffModel = BulletAttack.FalloffModel.DefaultBullet;
             bulletAttack.tracerEffectPrefab = tracerEffectPrefab;
