@@ -46,6 +46,7 @@ namespace BanditReloadedReloaded
             ClassicBanditSurvivorDef.displayNameToken = "CLASSICBANDIT_BODY_NAME";
             ClassicBanditSurvivorDef.descriptionToken = "CLASSICBANDIT_BODY_DESCRIPTION";
             ClassicBanditSurvivorDef.outroFlavorToken = "CLASSICBANDIT_OUTRO_FLAVOR";
+            ClassicBanditSurvivorDef.mainEndingEscapeFailureFlavorToken = "CLASSICBANDIT_OUTRO_FAILURE";
             ClassicBanditSurvivorDef.primaryColor = ClassicBanditColor;
             ClassicBanditSurvivorDef.desiredSortPosition = 100f;
 

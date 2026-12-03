@@ -1,3 +1,4 @@
+using BanditReloadedReloaded.Modules;
 using BepInEx;
 using R2API;
 using R2API.Utils;
@@ -23,6 +24,8 @@ namespace BanditReloadedReloaded
         // The Awake() method is run at the very start when the game is initialized.
         public void Awake()
         {
+            Files.Init(Info);                          
+            LanguageTokens.RegisterLanguageTokens();
             BanditProjectiles.Init();
             BanditSurvivor.Init();
             SkillSetup.Init(BanditSurvivor.ClassicBanditBodyPrefab);
