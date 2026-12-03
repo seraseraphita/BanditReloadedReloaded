@@ -1,0 +1,187 @@
+﻿using EntityStates;
+using R2API;
+using R2API.Utils;
+using RoR2;
+using RoR2.Skills;
+using System;
+using UnityEngine;
+
+namespace BanditReloadedReloaded
+{
+    public static class SkillSetup
+    {
+        public static void Init(GameObject bodyPrefab)
+        {
+            ContentAddition.AddEntityState<Blast>(out _);
+            ContentAddition.AddEntityState<PrepLightsOut>(out _);
+            ContentAddition.AddEntityState<FireLightsOut>(out _);
+            ContentAddition.AddEntityState<Smokebomb>(out _);
+            ContentAddition.AddEntityState<Thermite>(out _);
+
+            SkillLocator sk = bodyPrefab.GetComponent<SkillLocator>();
+            if (sk)
+            {
+                AssignPrimary(sk);
+                AssignSecondary(sk);
+                AssignUtility(sk);
+                AssignSpecial(sk);
+            }
+        }
+
+        private static void AssignPrimary(SkillLocator sk)
+        {
+            SkillFamily primaryFamily = ScriptableObject.CreateInstance<SkillFamily>();
+            ((ScriptableObject)primaryFamily).name = "ClassicBanditPrimaryFamily";
+            primaryFamily.defaultVariantIndex = 0u;
+            ContentAddition.AddSkillFamily(primaryFamily);
+
+            SkillDef blastDef = SkillDef.CreateInstance<SkillDef>();
+            blastDef.skillName = "ClassicBanditBlast";
+            ((ScriptableObject)blastDef).name = blastDef.skillName;
+            blastDef.skillNameToken = "CLASSICBANDIT_BLAST_NAME";
+            blastDef.skillDescriptionToken = "CLASSICBANDIT_BLAST_DESC";
+            blastDef.activationState = new SerializableEntityStateType(typeof(Blast));
+            blastDef.activationStateMachineName = "Weapon";
+            blastDef.interruptPriority = InterruptPriority.Any;
+            blastDef.baseRechargeInterval = 1.4f;
+            blastDef.baseMaxStock = 8;
+            blastDef.rechargeStock = 8;
+            blastDef.requiredStock = 1;
+            blastDef.stockToConsume = 1;
+            blastDef.isCombatSkill = true;
+            blastDef.cancelSprintingOnActivation = true;
+            blastDef.canceledFromSprinting = false;
+            blastDef.forceSprintDuringState = false;
+            blastDef.beginSkillCooldownOnSkillEnd = false;
+            blastDef.fullRestockOnAssign = true;
+            blastDef.resetCooldownTimerOnUse = true;
+            blastDef.mustKeyPress = false;
+            blastDef.keywordTokens = Array.Empty<string>();
+            ContentAddition.AddSkillDef(blastDef);
+
+            primaryFamily.variants = new SkillFamily.Variant[]
+            {
+                new SkillFamily.Variant { skillDef = blastDef }
+            };
+
+            sk.primary.SetFieldValue("_skillFamily", primaryFamily);
+        }
+
+        private static void AssignSecondary(SkillLocator sk)
+        {
+            SkillFamily secondaryFamily = ScriptableObject.CreateInstance<SkillFamily>();
+            ((ScriptableObject)secondaryFamily).name = "ClassicBanditSecondaryFamily";
+            secondaryFamily.defaultVariantIndex = 0u;
+            ContentAddition.AddSkillFamily(secondaryFamily);
+
+            SkillDef lightsoutDef = SkillDef.CreateInstance<SkillDef>();
+            lightsoutDef.skillName = "ClassicBanditLightsOut";
+            ((ScriptableObject)lightsoutDef).name = lightsoutDef.skillName;
+            lightsoutDef.skillNameToken = "CLASSICBANDIT_LIGHTSOUT_NAME";
+            lightsoutDef.skillDescriptionToken = "CLASSICBANDIT_LIGHTSOUT_DESC";
+            lightsoutDef.activationState = new SerializableEntityStateType(typeof(PrepLightsOut));
+            lightsoutDef.activationStateMachineName = "Weapon";
+            lightsoutDef.interruptPriority = InterruptPriority.Skill;
+            lightsoutDef.baseRechargeInterval = 7f;
+            lightsoutDef.baseMaxStock = 1;
+            lightsoutDef.rechargeStock = 1;
+            lightsoutDef.requiredStock = 1;
+            lightsoutDef.stockToConsume = 1;
+            lightsoutDef.isCombatSkill = true;
+            lightsoutDef.cancelSprintingOnActivation = true;
+            lightsoutDef.canceledFromSprinting = false;
+            lightsoutDef.forceSprintDuringState = false;
+            lightsoutDef.beginSkillCooldownOnSkillEnd = false;
+            lightsoutDef.fullRestockOnAssign = true;
+            lightsoutDef.resetCooldownTimerOnUse = false;
+            lightsoutDef.mustKeyPress = false;
+            lightsoutDef.keywordTokens = Array.Empty<string>();
+            ContentAddition.AddSkillDef(lightsoutDef);
+
+            secondaryFamily.variants = new SkillFamily.Variant[]
+            {
+                new SkillFamily.Variant { skillDef = lightsoutDef }
+            };
+
+            sk.secondary.SetFieldValue("_skillFamily", secondaryFamily);
+        }
+
+        private static void AssignUtility(SkillLocator sk)
+        {
+            SkillFamily utilityFamily = ScriptableObject.CreateInstance<SkillFamily>();
+            ((ScriptableObject)utilityFamily).name = "ClassicBanditUtilityFamily";
+            utilityFamily.defaultVariantIndex = 0u;
+            ContentAddition.AddSkillFamily(utilityFamily);
+
+            SkillDef smokebombDef = SkillDef.CreateInstance<SkillDef>();
+            smokebombDef.skillName = "ClassicBanditSmokebomb";
+            ((ScriptableObject)smokebombDef).name = smokebombDef.skillName;
+            smokebombDef.skillNameToken = "CLASSICBANDIT_SMOKEBOMB_NAME";
+            smokebombDef.skillDescriptionToken = "CLASSICBANDIT_SMOKEBOMB_DESC";
+            smokebombDef.activationState = new SerializableEntityStateType(typeof(Smokebomb));
+            smokebombDef.activationStateMachineName = "Weapon";
+            smokebombDef.interruptPriority = InterruptPriority.Skill;
+            smokebombDef.baseRechargeInterval = 10f;
+            smokebombDef.baseMaxStock = 1;
+            smokebombDef.rechargeStock = 1;
+            smokebombDef.requiredStock = 1;
+            smokebombDef.stockToConsume = 1;
+            smokebombDef.isCombatSkill = true;
+            smokebombDef.cancelSprintingOnActivation = false;
+            smokebombDef.canceledFromSprinting = false;
+            smokebombDef.forceSprintDuringState = false;
+            smokebombDef.beginSkillCooldownOnSkillEnd = false;
+            smokebombDef.fullRestockOnAssign = true;
+            smokebombDef.resetCooldownTimerOnUse = false;
+            smokebombDef.mustKeyPress = false;
+            smokebombDef.keywordTokens = Array.Empty<string>();
+            ContentAddition.AddSkillDef(smokebombDef);
+
+            utilityFamily.variants = new SkillFamily.Variant[]
+            {
+                new SkillFamily.Variant { skillDef = smokebombDef }
+            };
+
+            sk.utility.SetFieldValue("_skillFamily", utilityFamily);
+        }
+
+        private static void AssignSpecial(SkillLocator sk)
+        {
+            SkillFamily specialFamily = ScriptableObject.CreateInstance<SkillFamily>();
+            ((ScriptableObject)specialFamily).name = "ClassicBanditSpecialFamily";
+            specialFamily.defaultVariantIndex = 0u;
+            ContentAddition.AddSkillFamily(specialFamily);
+
+            SkillDef thermiteDef = SkillDef.CreateInstance<SkillDef>();
+            thermiteDef.skillName = "ClassicBanditThermite";
+            ((ScriptableObject)thermiteDef).name = thermiteDef.skillName;
+            thermiteDef.skillNameToken = "CLASSICBANDIT_THERMITE_NAME";
+            thermiteDef.skillDescriptionToken = "CLASSICBANDIT_THERMITE_DESC";
+            thermiteDef.activationState = new SerializableEntityStateType(typeof(Thermite));
+            thermiteDef.activationStateMachineName = "Weapon";
+            thermiteDef.interruptPriority = InterruptPriority.Skill;
+            thermiteDef.baseRechargeInterval = 7f;
+            thermiteDef.baseMaxStock = 1;
+            thermiteDef.rechargeStock = 1;
+            thermiteDef.requiredStock = 1;
+            thermiteDef.stockToConsume = 1;
+            thermiteDef.isCombatSkill = true;
+            thermiteDef.cancelSprintingOnActivation = true;
+            thermiteDef.canceledFromSprinting = false;
+            thermiteDef.forceSprintDuringState = false;
+            thermiteDef.beginSkillCooldownOnSkillEnd = false;
+            thermiteDef.fullRestockOnAssign = true;
+            thermiteDef.resetCooldownTimerOnUse = false;
+            thermiteDef.mustKeyPress = false;
+            thermiteDef.keywordTokens = Array.Empty<string>();
+            ContentAddition.AddSkillDef(thermiteDef);
+
+            specialFamily.variants = new SkillFamily.Variant[]
+            {
+                new SkillFamily.Variant { skillDef = thermiteDef }
+            };
+
+            sk.special.SetFieldValue("_skillFamily", specialFamily);
+        }
+    }
+}

@@ -1,0 +1,55 @@
+﻿using R2API;
+using RoR2;
+using UnityEngine;
+
+namespace BanditReloadedReloaded
+{
+    public static class BanditSurvivor
+    {
+        public static GameObject ClassicBanditBodyPrefab;
+        public static GameObject ClassicBanditDisplayPrefab;
+        public static SurvivorDef ClassicBanditSurvivorDef;
+        public static Color ClassicBanditColor = new Color(0.8039216f, 0.482352942f, 0.843137264f);
+
+        public static void Init()
+        {
+            GameObject sourceBodyPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/BanditBody");
+            if (!sourceBodyPrefab)
+            {
+                Debug.LogError("failed to load banditbody!");
+                return;
+            }
+
+            ClassicBanditBodyPrefab = PrefabAPI.InstantiateClone(sourceBodyPrefab, "ClassicBanditBody", true);
+
+            CharacterBody body = ClassicBanditBodyPrefab.GetComponent<CharacterBody>();
+            if (body)
+            {
+                body.bodyColor = ClassicBanditColor;
+                body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
+                body.subtitleNameToken = "CLASSICBANDIT_BODY_SUBTITLE";
+            }
+
+            ContentAddition.AddBody(ClassicBanditBodyPrefab);
+
+            ModelLocator modelLocator = ClassicBanditBodyPrefab.GetComponent<ModelLocator>();
+            if (modelLocator && modelLocator.modelTransform)
+            {
+                ClassicBanditDisplayPrefab = PrefabAPI.InstantiateClone(modelLocator.modelTransform.gameObject, "ClassicBanditDisplay", false);
+                UnityEngine.Object.DestroyImmediate(ClassicBanditDisplayPrefab.GetComponent<AimAnimator>());
+            }
+
+            ClassicBanditSurvivorDef = ScriptableObject.CreateInstance<SurvivorDef>();
+            ClassicBanditSurvivorDef.cachedName = "ClassicBandit";
+            ClassicBanditSurvivorDef.bodyPrefab = ClassicBanditBodyPrefab;
+            ClassicBanditSurvivorDef.displayPrefab = ClassicBanditDisplayPrefab;
+            ClassicBanditSurvivorDef.displayNameToken = "CLASSICBANDIT_BODY_NAME";
+            ClassicBanditSurvivorDef.descriptionToken = "CLASSICBANDIT_BODY_DESCRIPTION";
+            ClassicBanditSurvivorDef.outroFlavorToken = "CLASSICBANDIT_OUTRO_FLAVOR";
+            ClassicBanditSurvivorDef.primaryColor = ClassicBanditColor;
+            ClassicBanditSurvivorDef.desiredSortPosition = 100f;
+
+            ContentAddition.AddSurvivorDef(ClassicBanditSurvivorDef);
+        }
+    }
+}
