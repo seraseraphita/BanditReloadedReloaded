@@ -91,7 +91,7 @@ namespace BanditReloadedReloaded
             lightsoutDef.cancelSprintingOnActivation = true;
             lightsoutDef.canceledFromSprinting = false;
             lightsoutDef.forceSprintDuringState = false;
-            lightsoutDef.beginSkillCooldownOnSkillEnd = false;
+            lightsoutDef.beginSkillCooldownOnSkillEnd = true;
             lightsoutDef.fullRestockOnAssign = true;
             lightsoutDef.resetCooldownTimerOnUse = false;
             lightsoutDef.mustKeyPress = false;
