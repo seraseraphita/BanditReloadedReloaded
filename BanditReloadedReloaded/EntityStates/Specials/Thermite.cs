@@ -11,7 +11,7 @@ public class Thermite : BaseState
     public static float damageCoefficient = 1.6f;
     public static float force = 0;
     public static float selfForce = 0;
-    public static float baseDuration = 1f;
+    public static float baseDuration = 0.5f;
     private float duration;
     public int bulletCountCurrent = 1;
 

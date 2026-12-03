@@ -16,7 +16,7 @@ public class FireLightsOut : BaseState
     public static float maxSpread = 0f;
     public static int bulletCount = 1;
     public static float baseDuration = 0.5f;
-    public static string attackSoundString = "Play_bandit2_R_fire";
+    public static string attackSoundString = "Play_bandit_M2_shot";
     public static float recoilAmplitude;
     private ChildLocator childLocator;
     public int bulletCountCurrent = 1;
@@ -61,6 +61,7 @@ public class FireLightsOut : BaseState
                 radius = 0.5f
             };
             obj.damageType |= (DamageTypeCombo)DamageType.ResetCooldownsOnKill;
+            obj.damageType.damageSource = DamageSource.Secondary;
             obj.smartCollision = true;
             obj.Fire();
             var hide = GetComponent<HidePistolMesh>();

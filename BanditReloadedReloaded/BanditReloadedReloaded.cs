@@ -4,7 +4,7 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//BIG TODOS: replace sounds with ror1/bandit1 sounds, get lobby pose working
+//BIG TODOS: get lobby pose working, add survariants compat, add alt skills, scepter support
 namespace BanditReloadedReloaded
 {
 
@@ -19,7 +19,7 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.0.3";
+        public const string PluginVersion = "0.1.0";
 
         public void Awake()
         {

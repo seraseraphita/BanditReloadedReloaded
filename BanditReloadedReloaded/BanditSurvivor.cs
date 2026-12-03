@@ -29,6 +29,7 @@ namespace BanditReloadedReloaded
                 body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
                 body.subtitleNameToken = "CLASSICBANDIT_BODY_SUBTITLE";
                 body.portraitIcon = Assets.mainAssetBundle.LoadAsset<Texture>("texClassicBanditIcon");
+                body.preferredPodPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod");
             }
 
             ContentAddition.AddBody(ClassicBanditBodyPrefab);
@@ -38,6 +39,7 @@ namespace BanditReloadedReloaded
             {
                 ClassicBanditDisplayPrefab = PrefabAPI.InstantiateClone(modelLocator.modelTransform.gameObject, "ClassicBanditDisplay", false);
                 UnityEngine.Object.DestroyImmediate(ClassicBanditDisplayPrefab.GetComponent<AimAnimator>());
+                modelLocator.modelBaseTransform.localPosition += new Vector3(0f, 0.1f, 0f); //without this, his feet clip thru the floor
             }
 
             ClassicBanditSurvivorDef = ScriptableObject.CreateInstance<SurvivorDef>();

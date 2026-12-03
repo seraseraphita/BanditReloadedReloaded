@@ -11,7 +11,7 @@ public class Blast : BaseState
     public static int bulletCount = 1;
     public static float baseMaxDuration = 0.7f;
     public static float baseMinDuration = 0.05f;
-    public static string attackSoundString = "Play_bandit2_m1_rifle";
+    public static string attackSoundString = "Play_bandit_M1_shot";
     public static float recoilAmplitude = 1f;
     public static float spreadBloomValue = 0.25f;
     private float maxDuration;

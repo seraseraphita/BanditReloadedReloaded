@@ -1,0 +1,20 @@
+{
+  "strings": {
+    "CLASSICBANDIT_BODY_NAME": "Classic Bandit",
+	"CLASSICBANDIT_BODY_SUBTITLE": "Wanted Dead or Alive",
+	
+	"CLASSICBANDIT_BLAST_NAME": "Blast",
+	"CLASSICBANDIT_BLAST_DESC": "Fire a slug for <style=cIsDamage>220% damage</style>. Can hold up to 8 bullets.",
+	
+	"CLASSICBANDIT_LIGHTSOUT_NAME": "Lights Out",
+	"CLASSICBANDIT_LIGHTSOUT_DESC": "Fire a persuader shot for <style=cIsDamage>600% damage</style>. Kills <style=cIsUtility>reset all your cooldowns</style>.",
+	
+	"CLASSICBANDIT_SMOKEBOMB_NAME": "Smokebomb",
+	"CLASSICBANDIT_SMOKEBOMB_DESC": "<style=cIsUtility>Turn invisible</style>. After 3 seconds or after using another ability, surprise and <style=cIsDamage>stun enemies for 200% damage</style>.",
+	
+	"CLASSICBANDIT_THERMITE_NAME": "Thermite Bomb",
+	"CLASSICBANDIT_THERMITE_DESC": "Toss a thermite grenade that deals <style=cIsDamage>160% damage per second</style> for 10 seconds.",
+
+
+  }
+}

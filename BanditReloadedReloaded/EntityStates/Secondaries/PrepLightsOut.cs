@@ -11,7 +11,7 @@ public class PrepLightsOut : BaseState
     public static float baseDuration = 0.7f;
     public static GameObject chargePrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/ChargeBanditPistol.prefab").WaitForCompletion();
     public static GameObject specialCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2CrosshairPrepRevolver.prefab").WaitForCompletion();
-    public static string prepSoundString = "Play_bandit2_R_load";
+    public static string prepSoundString = "Play_bandit_M2_load";
     private GameObject chargeEffect;
     private float duration;
     private ChildLocator childLocator;

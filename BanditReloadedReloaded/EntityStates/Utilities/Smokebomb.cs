@@ -10,9 +10,9 @@ public class Smokebomb : BaseState
 
     public static float minimumStateDuration = 0.3f;
 
-    public static string startCloakSoundString = "Play_bandit2_shift_enter";
+    public static string startCloakSoundString = "Play_bandit_shift_land";
 
-    public static string stopCloakSoundString = "Play_bandit2_shift_exit";
+    public static string stopCloakSoundString = "Play_bandit_shift_end";
 
     public static GameObject smokescreenEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/SmokescreenEffect.prefab").WaitForCompletion();
 
@@ -128,6 +128,7 @@ public class Smokebomb : BaseState
             blastAttack.radius = radius;
             blastAttack.falloffModel = BlastAttack.FalloffModel.None;
             blastAttack.damageType = DamageType.Stun1s;
+            blastAttack.damageType.damageSource = DamageSource.Utility;
             blastAttack.attackerFiltering = AttackerFiltering.NeverHitSelf;
             blastAttack.Fire();
         }

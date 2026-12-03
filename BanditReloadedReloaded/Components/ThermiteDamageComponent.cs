@@ -52,6 +52,8 @@ namespace BanditReloadedReloaded
         public void DoBlastAttackServer()
         {
             if (!stuckOnce) return;
+            DamageTypeCombo damageType = DamageType.Generic;
+            damageType.damageSource = DamageSource.Special;
             new BlastAttack()
             {
                 attacker = projectileController.owner,
