@@ -2,9 +2,12 @@
   "strings": {
     "CLASSICBANDIT_BODY_NAME": "Classic Bandit",
 	"CLASSICBANDIT_BODY_SUBTITLE": "Wanted Dead or Alive",
+	"CLASSICBANDIT_OUTRO_FLAVOR": "..and so he left, with his pyrrhic plunder.",
+	"CLASSICBANDIT_OUTRO_FAILURE": "..and so he vanished, a desperado to the bitter end.",
+	"CLASSICBANDIT_BODY_DESCRIPTION" : "The Bandit is a hit-and-run survivor who uses dirty tricks to assassinate his targets.<color=#CCD3E0> <style=cSub>\r\n\r\n< ! > Space out your skill usage to keep firing Blast, or dump them all at once for massive damage!\r\n\r\n< ! > Dealing a killing blow with Lights Out allows you to chain many skills together, allowing for maximum damage AND safety.\r\n\r\n< ! > Use Smokebomb to either run away or to stun many enemies at once.\r\n\r\n< ! > Thermite Bomb is helpful for weakening an enemy down into a Lights Out!\r\n\r\n",
 	
 	"CLASSICBANDIT_BLAST_NAME": "Blast",
-	"CLASSICBANDIT_BLAST_DESC": "Fire a slug for <style=cIsDamage>220% damage</style>. Can hold up to 8 bullets.",
+	"CLASSICBANDIT_BLAST_DESC": "<style=cIsUtility>Rapid</style>. Fire a slug for <style=cIsDamage>220% damage</style>. Can hold up to 8 bullets.",
 	
 	"CLASSICBANDIT_LIGHTSOUT_NAME": "Lights Out",
 	"CLASSICBANDIT_LIGHTSOUT_DESC": "Fire a persuader shot for <style=cIsDamage>600% damage</style>. Kills <style=cIsUtility>reset all your cooldowns</style>.",
@@ -13,8 +16,7 @@
 	"CLASSICBANDIT_SMOKEBOMB_DESC": "<style=cIsUtility>Turn invisible</style>. After 3 seconds or after using another ability, surprise and <style=cIsDamage>stun enemies for 200% damage</style>.",
 	
 	"CLASSICBANDIT_THERMITE_NAME": "Thermite Bomb",
-	"CLASSICBANDIT_THERMITE_DESC": "Toss a thermite grenade that deals <style=cIsDamage>160% damage per second</style> for 10 seconds.",
-
+	"CLASSICBANDIT_THERMITE_DESC": "Toss a thermite grenade that deals <style=cIsDamage>160% damage per second</style> for 10 seconds. Tick rate increases with attack speed.",
 
   }
 }

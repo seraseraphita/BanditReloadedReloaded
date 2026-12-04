@@ -56,7 +56,7 @@ public class Blast : BaseState
             bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
             bulletAttack.HitEffectNormal = false;
             bulletAttack.radius = 0f;
-            bulletAttack.damageType = DamageTypeCombo.Generic;
+            bulletAttack.damageType = DamageTypeCombo.GenericPrimary;
             bulletAttack.Fire();
         }
         base.characterBody.AddSpreadBloom(spreadBloomValue);

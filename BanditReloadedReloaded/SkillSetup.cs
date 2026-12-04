@@ -57,7 +57,8 @@ namespace BanditReloadedReloaded
             blastDef.fullRestockOnAssign = true;
             blastDef.resetCooldownTimerOnUse = true;
             blastDef.mustKeyPress = false;
-            blastDef.keywordTokens = Array.Empty<string>();
+            blastDef.attackSpeedBuffsRestockSpeed = true;
+            blastDef.keywordTokens = new string[] { "KEYWORD_RAPID" };
             ContentAddition.AddSkillDef(blastDef);
 
             primaryFamily.variants = new SkillFamily.Variant[]

@@ -4,7 +4,7 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//BIG TODOS: get lobby pose working, finish writing language file, add survariants compat, add alt skills, scepter support
+//BIG TODOS: set up logbook lore(?), add attackspeed scaling to thermite, add survariants compat, add alt skills, scepter support
 namespace BanditReloadedReloaded
 {
 

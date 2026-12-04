@@ -39,6 +39,7 @@ namespace BanditReloadedReloaded
             {
                 ClassicBanditDisplayPrefab = PrefabAPI.InstantiateClone(modelLocator.modelTransform.gameObject, "ClassicBanditDisplay", false);
                 UnityEngine.Object.DestroyImmediate(ClassicBanditDisplayPrefab.GetComponent<AimAnimator>());
+                ClassicBanditDisplayPrefab.AddComponent<FixLobbyPose>();
                 modelLocator.modelBaseTransform.localPosition += new Vector3(0f, 0.1f, 0f); //without this, his feet clip thru the floor
             }
 

@@ -61,7 +61,7 @@ namespace BanditReloadedReloaded
                 baseForce = 0f,
                 bonusForce = Vector3.zero,
                 crit = projectileDamage.crit,
-                damageType = DamageType.Generic,
+                damageType = damageType,
                 position = transform.position,
                 falloffModel = BlastAttack.FalloffModel.None,
                 inflictor = gameObject,
