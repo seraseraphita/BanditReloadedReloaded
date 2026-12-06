@@ -18,6 +18,20 @@ namespace BanditReloadedReloaded
         private ProjectileDamage projectileDamage;
         private ProjectileController projectileController;
         private ProjectileStickOnImpact psi;
+        private float stuckTimer;
+        private float tickInterval;
+
+        private void Start()
+        {
+            float attackSpeed = 1f;
+            if (projectileController.owner)
+            {
+                CharacterBody ownerBody = projectileController.owner.GetComponent<CharacterBody>();
+                if (ownerBody) attackSpeed = ownerBody.attackSpeed;
+            }
+
+            tickInterval = 1f / (ticksPerSecond * attackSpeed);
+        }
 
         private void OnEnable()
         {
@@ -41,8 +55,14 @@ namespace BanditReloadedReloaded
 
             if (!stuckOnce && psi.stuck) stuckOnce = true;
 
+            if (stuckOnce)
+            {
+                stuckTimer += Time.fixedDeltaTime;
+                if (stuckTimer >= 10f) Destroy(gameObject);
+            }
+
             timer += Time.fixedDeltaTime;
-            if (timer >= 1f / ticksPerSecond)
+            if (timer >= tickInterval)
             {
                 timer = 0f;
                 DoBlastAttackServer();

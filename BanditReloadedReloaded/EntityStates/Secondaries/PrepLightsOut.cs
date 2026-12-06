@@ -6,123 +6,126 @@ using RoR2.UI;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-public class PrepLightsOut : BaseState
+namespace EntityStates.BanditReloadedReloaded
 {
-    public static float baseDuration = 0.7f;
-    public static GameObject chargePrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/ChargeBanditPistol.prefab").WaitForCompletion();
-    public static GameObject specialCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2CrosshairPrepRevolver.prefab").WaitForCompletion();
-    public static string prepSoundString = "Play_bandit_M2_load";
-    private GameObject chargeEffect;
-    private float duration;
-    private ChildLocator childLocator;
-    private CrosshairUtils.OverrideRequest crosshairOverrideRequest;
-
-    private EffectManagerHelper _emh_chargeEffect;
-
-    private static int PrepRevolverStateHash = Animator.StringToHash("PrepRevolver");
-
-    private static int PrepRevolverParamHash = Animator.StringToHash("PrepRevolver.playbackRate");
-
-    public override void Reset()
+    public class PrepLightsOut : BaseState
     {
-        base.Reset();
-        chargeEffect = null;
-        duration = 0f;
-        childLocator = null;
-        _emh_chargeEffect = null;
-    }
+        public static float baseDuration = 0.7f;
+        public static GameObject chargePrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/ChargeBanditPistol.prefab").WaitForCompletion();
+        public static GameObject specialCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2CrosshairPrepRevolver.prefab").WaitForCompletion();
+        public static string prepSoundString = "Play_bandit_M2_load";
+        private GameObject chargeEffect;
+        private float duration;
+        private ChildLocator childLocator;
+        private CrosshairUtils.OverrideRequest crosshairOverrideRequest;
 
-    public override void OnEnter()
-    {
-        base.OnEnter();
-        duration = baseDuration / attackSpeedStat;
-        PlayAnimation("Gesture, Additive", PrepRevolverStateHash, PrepRevolverParamHash, duration);
-        PlayAnimation("Gesture, Override", PrepRevolverStateHash, PrepRevolverParamHash, duration);
-        Util.PlaySound(prepSoundString, base.gameObject);
-        if ((bool)specialCrosshairPrefab)
+        private EffectManagerHelper _emh_chargeEffect;
+
+        private static int PrepRevolverStateHash = Animator.StringToHash("PrepRevolver");
+
+        private static int PrepRevolverParamHash = Animator.StringToHash("PrepRevolver.playbackRate");
+
+        public override void Reset()
         {
-            crosshairOverrideRequest = CrosshairUtils.RequestOverrideForBody(base.characterBody, specialCrosshairPrefab, CrosshairUtils.OverridePriority.Skill);
+            base.Reset();
+            chargeEffect = null;
+            duration = 0f;
+            childLocator = null;
+            _emh_chargeEffect = null;
         }
-        Transform modelTransform = GetModelTransform();
-        if ((bool)modelTransform)
+
+        public override void OnEnter()
         {
-            childLocator = modelTransform.GetComponent<ChildLocator>();
-            if ((bool)childLocator)
+            base.OnEnter();
+            duration = baseDuration / attackSpeedStat;
+            PlayAnimation("Gesture, Additive", PrepRevolverStateHash, PrepRevolverParamHash, duration);
+            PlayAnimation("Gesture, Override", PrepRevolverStateHash, PrepRevolverParamHash, duration);
+            Util.PlaySound(prepSoundString, base.gameObject);
+            if ((bool)specialCrosshairPrefab)
             {
-                Transform transform = childLocator.FindChild("MuzzlePistol");
-                if ((bool)transform && (bool)chargePrefab)
+                crosshairOverrideRequest = CrosshairUtils.RequestOverrideForBody(base.characterBody, specialCrosshairPrefab, CrosshairUtils.OverridePriority.Skill);
+            }
+            Transform modelTransform = GetModelTransform();
+            if ((bool)modelTransform)
+            {
+                childLocator = modelTransform.GetComponent<ChildLocator>();
+                if ((bool)childLocator)
                 {
-                    if (!EffectManager.ShouldUsePooledEffect(chargePrefab))
+                    Transform transform = childLocator.FindChild("MuzzlePistol");
+                    if ((bool)transform && (bool)chargePrefab)
                     {
-                        chargeEffect = Object.Instantiate(chargePrefab.gameObject, transform.position, transform.rotation);
-                    }
-                    else
-                    {
-                        _emh_chargeEffect = EffectManager.GetAndActivatePooledEffect(chargePrefab, transform.position, transform.rotation);
-                        chargeEffect = _emh_chargeEffect.gameObject;
-                    }
-                    chargeEffect.transform.parent = transform;
-                    ScaleParticleSystemDuration component = chargeEffect.GetComponent<ScaleParticleSystemDuration>();
-                    if ((bool)component)
-                    {
-                        component.newDuration = duration;
+                        if (!EffectManager.ShouldUsePooledEffect(chargePrefab))
+                        {
+                            chargeEffect = Object.Instantiate(chargePrefab.gameObject, transform.position, transform.rotation);
+                        }
+                        else
+                        {
+                            _emh_chargeEffect = EffectManager.GetAndActivatePooledEffect(chargePrefab, transform.position, transform.rotation);
+                            chargeEffect = _emh_chargeEffect.gameObject;
+                        }
+                        chargeEffect.transform.parent = transform;
+                        ScaleParticleSystemDuration component = chargeEffect.GetComponent<ScaleParticleSystemDuration>();
+                        if ((bool)component)
+                        {
+                            component.newDuration = duration;
+                        }
                     }
                 }
             }
-        }
-        if ((bool)base.characterBody)
-        {
-            base.characterBody.SetAimTimer(duration);
-        }
-        var hide = GetComponent<HidePistolMesh>();
-        if (hide)
-        {
-            hide.CancelHide();
-        }
-    }
-
-    public override void FixedUpdate()
-    {
-        base.FixedUpdate();
-        if (base.fixedAge >= duration && base.isAuthority)
-        {
-            bool inputReleased = inputBank ? !inputBank.skill2.down : true;
-            if (inputReleased)
+            if ((bool)base.characterBody)
             {
-                outer.SetNextState(new FireLightsOut());
-                return;
+                base.characterBody.SetAimTimer(duration);
+            }
+            var hide = GetComponent<HidePistolMesh>();
+            if (hide)
+            {
+                hide.CancelHide();
             }
         }
 
-        if (characterBody)
+        public override void FixedUpdate()
         {
-            characterBody.SetAimTimer(0.1f);
-        }
-    }
+            base.FixedUpdate();
+            if (base.fixedAge >= duration && base.isAuthority)
+            {
+                bool inputReleased = inputBank ? !inputBank.skill2.down : true;
+                if (inputReleased)
+                {
+                    outer.SetNextState(new FireLightsOut());
+                    return;
+                }
+            }
 
-    public override void OnExit()
-    {
-        PlayAnimation("Gesture, Additive", "Empty 0");
-        PlayAnimation("Gesture, Override", "Empty 0");
-        if (_emh_chargeEffect != null && _emh_chargeEffect.OwningPool != null)
-        {
-            _emh_chargeEffect.OwningPool.ReturnObject(_emh_chargeEffect);
+            if (characterBody)
+            {
+                characterBody.SetAimTimer(0.1f);
+            }
         }
-        else
-        {
-            EntityState.Destroy(chargeEffect);
-        }
-        chargeEffect = null;
-        _emh_chargeEffect = null;
-        if (this.crosshairOverrideRequest != null)
-        {
-            this.crosshairOverrideRequest.Dispose();
-        }
-        base.OnExit();
-    }
 
-    public override InterruptPriority GetMinimumInterruptPriority()
-    {
-        return InterruptPriority.PrioritySkill;
+        public override void OnExit()
+        {
+            PlayAnimation("Gesture, Additive", "Empty 0");
+            PlayAnimation("Gesture, Override", "Empty 0");
+            if (_emh_chargeEffect != null && _emh_chargeEffect.OwningPool != null)
+            {
+                _emh_chargeEffect.OwningPool.ReturnObject(_emh_chargeEffect);
+            }
+            else
+            {
+                EntityState.Destroy(chargeEffect);
+            }
+            chargeEffect = null;
+            _emh_chargeEffect = null;
+            if (this.crosshairOverrideRequest != null)
+            {
+                this.crosshairOverrideRequest.Dispose();
+            }
+            base.OnExit();
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.PrioritySkill;
+        }
     }
 }

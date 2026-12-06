@@ -1,4 +1,5 @@
 ﻿using R2API;
+using EntityStates.BanditReloadedReloaded;
 using RoR2;
 using RoR2.Projectile;
 using UnityEngine;
@@ -24,7 +25,7 @@ namespace BanditReloadedReloaded
             ClassicBanditThermite.GetComponent<SphereCollider>().radius = 0.5f;
 
             var ps = ClassicBanditThermite.GetComponent<ProjectileSimple>();
-            ps.lifetime = 10f;
+            ps.lifetime = 30f;
 
             Thermite.projectilePrefab = ClassicBanditThermite;
         }

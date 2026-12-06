@@ -37,7 +37,7 @@ namespace BanditReloadedReloaded
 
         private void FixedUpdate()
         {
-            if (timer >= 0f)
+            if (timer > 0f)
             {
                 timer -= Time.fixedDeltaTime;
                 if (timer <= 0f)

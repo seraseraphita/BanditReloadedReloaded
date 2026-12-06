@@ -1,4 +1,5 @@
 ﻿using EntityStates;
+using EntityStates.BanditReloadedReloaded;
 using R2API;
 using R2API.Utils;
 using RoR2;
@@ -98,7 +99,7 @@ namespace BanditReloadedReloaded
             lightsoutDef.fullRestockOnAssign = true;
             lightsoutDef.resetCooldownTimerOnUse = false;
             lightsoutDef.mustKeyPress = false;
-            lightsoutDef.keywordTokens = Array.Empty<string>();
+            lightsoutDef.keywordTokens = new string[] { "KEYWORD_SLAYER" };
             ContentAddition.AddSkillDef(lightsoutDef);
 
             secondaryFamily.variants = new SkillFamily.Variant[]
@@ -125,7 +126,7 @@ namespace BanditReloadedReloaded
             smokebombDef.activationState = new SerializableEntityStateType(typeof(Smokebomb));
             smokebombDef.activationStateMachineName = "Weapon";
             smokebombDef.interruptPriority = InterruptPriority.Skill;
-            smokebombDef.baseRechargeInterval = 10f;
+            smokebombDef.baseRechargeInterval = 7f;
             smokebombDef.baseMaxStock = 1;
             smokebombDef.rechargeStock = 1;
             smokebombDef.requiredStock = 1;
@@ -165,7 +166,7 @@ namespace BanditReloadedReloaded
             thermiteDef.activationState = new SerializableEntityStateType(typeof(Thermite));
             thermiteDef.activationStateMachineName = "Weapon";
             thermiteDef.interruptPriority = InterruptPriority.Skill;
-            thermiteDef.baseRechargeInterval = 7f;
+            thermiteDef.baseRechargeInterval = 10f;
             thermiteDef.baseMaxStock = 1;
             thermiteDef.rechargeStock = 1;
             thermiteDef.requiredStock = 1;

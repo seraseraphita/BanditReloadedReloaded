@@ -3,86 +3,88 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-public class Blast : BaseState
+namespace EntityStates.BanditReloadedReloaded
 {
-    public static GameObject effectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/MuzzleflashBanditPistol.prefab").WaitForCompletion();
-    public static GameObject hitEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/HitsparkBanditPistol.prefab").WaitForCompletion();
-    public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
-    public static int bulletCount = 1;
-    public static float baseMaxDuration = 0.7f;
-    public static float baseMinDuration = 0.05f;
-    public static string attackSoundString = "Play_bandit_M1_shot";
-    public static float recoilAmplitude = 1f;
-    public static float spreadBloomValue = 0.25f;
-    private float maxDuration;
-    private float minDuration;
-    private static int FireShotgunStateHash = Animator.StringToHash("FireShotgun");
-    private static int FireShotgunParamHash = Animator.StringToHash("FireShotgun.playbackRate");
-    private bool buttonReleased;
 
-    public override void OnEnter()
+    public class Blast : BaseState
     {
-        base.OnEnter();
-        AddRecoil(-1f * recoilAmplitude, -2f * recoilAmplitude, -0.5f * recoilAmplitude, 0.5f * recoilAmplitude);
-        maxDuration = 0.7f / attackSpeedStat;
-        minDuration = 0.05f / attackSpeedStat;
-        Ray aimRay = base.GetAimRay();
-        StartAimMode(aimRay);
-        Util.PlaySound(attackSoundString, base.gameObject);
-        PlayAnimation("Gesture, Additive", FireShotgunStateHash, FireShotgunParamHash, maxDuration * 1.1f);
-        PlayAnimation("Gesture, Override", FireShotgunStateHash, FireShotgunParamHash, maxDuration * 1.1f);
-        string muzzleName = "MuzzleShotgun";
-        if ((bool)effectPrefab)
-        {
-            EffectManager.SimpleMuzzleFlash(effectPrefab, base.gameObject, muzzleName, transmit: false);
-        }
-        if (base.isAuthority)
-        {
-            BulletAttack bulletAttack = new BulletAttack();
-            bulletAttack.owner = base.gameObject;
-            bulletAttack.weapon = base.gameObject;
-            bulletAttack.origin = aimRay.origin;
-            bulletAttack.aimVector = aimRay.direction;
-            bulletAttack.minSpread = 0f;
-            bulletAttack.maxSpread = base.characterBody.spreadBloomAngle;
-            bulletAttack.bulletCount = ((bulletCount > 0) ? ((uint)bulletCount) : 0u);
-            bulletAttack.procCoefficient = 1f;
-            bulletAttack.damage = this.damageStat * 2.2f;
-            bulletAttack.force = 1000;
-            bulletAttack.falloffModel = BulletAttack.FalloffModel.DefaultBullet;
-            bulletAttack.tracerEffectPrefab = tracerEffectPrefab;
-            bulletAttack.muzzleName = muzzleName;
-            bulletAttack.hitEffectPrefab = hitEffectPrefab;
-            bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
-            bulletAttack.HitEffectNormal = false;
-            bulletAttack.radius = 0f;
-            bulletAttack.damageType = DamageTypeCombo.GenericPrimary;
-            bulletAttack.Fire();
-        }
-        base.characterBody.AddSpreadBloom(spreadBloomValue);
-    }
+        public static GameObject effectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/MuzzleflashBanditPistol.prefab").WaitForCompletion();
+        public static GameObject hitEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/HitsparkBanditPistol.prefab").WaitForCompletion();
+        public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
+        public static float baseMaxDuration = 0.2f;
+        public static float baseMinDuration = 0.05f;
+        public static string attackSoundString = "Play_bandit_M1_shot";
+        public static float spreadBloomValue = 0.35f;
+        private float maxDuration;
+        private float minDuration;
+        private static int FireShotgunStateHash = Animator.StringToHash("FireShotgun");
+        private static int FireShotgunParamHash = Animator.StringToHash("FireShotgun.playbackRate");
+        private bool buttonReleased;
 
-    public override void OnExit()
-    {
-        base.OnExit();
-    }
-
-    public override void FixedUpdate()
-    {
-        base.FixedUpdate();
-        buttonReleased |= !base.inputBank.skill1.down;
-        if (base.fixedAge >= maxDuration && base.isAuthority)
+        public override void OnEnter()
         {
-            outer.SetNextStateToMain();
+            base.OnEnter();
+            AddRecoil(-1f, -2f, -0.5f, 0.5f);
+            maxDuration = 0.7f / attackSpeedStat;
+            minDuration = 0.05f / attackSpeedStat;
+            Ray aimRay = base.GetAimRay();
+            StartAimMode(aimRay);
+            Util.PlaySound(attackSoundString, base.gameObject);
+            PlayAnimation("Gesture, Additive", FireShotgunStateHash, FireShotgunParamHash, maxDuration * 1.1f);
+            PlayAnimation("Gesture, Override", FireShotgunStateHash, FireShotgunParamHash, maxDuration * 1.1f);
+            string muzzleName = "MuzzleShotgun";
+            if ((bool)effectPrefab)
+            {
+                EffectManager.SimpleMuzzleFlash(effectPrefab, base.gameObject, muzzleName, transmit: false);
+            }
+            if (base.isAuthority)
+            {
+                BulletAttack bulletAttack = new BulletAttack();
+                bulletAttack.owner = base.gameObject;
+                bulletAttack.weapon = base.gameObject;
+                bulletAttack.origin = aimRay.origin;
+                bulletAttack.aimVector = aimRay.direction;
+                bulletAttack.minSpread = 0f;
+                bulletAttack.maxSpread = base.characterBody.spreadBloomAngle;
+                bulletAttack.bulletCount = 1;
+                bulletAttack.procCoefficient = 1f;
+                bulletAttack.damage = this.damageStat * 2.6f;
+                bulletAttack.force = 1000;
+                bulletAttack.falloffModel = BulletAttack.FalloffModel.DefaultBullet;
+                bulletAttack.tracerEffectPrefab = tracerEffectPrefab;
+                bulletAttack.muzzleName = muzzleName;
+                bulletAttack.hitEffectPrefab = hitEffectPrefab;
+                bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
+                bulletAttack.HitEffectNormal = false;
+                bulletAttack.radius = 0.5f;
+                bulletAttack.damageType = DamageTypeCombo.GenericPrimary;
+                bulletAttack.Fire();
+            }
+            base.characterBody.AddSpreadBloom(spreadBloomValue);
         }
-    }
 
-    public override InterruptPriority GetMinimumInterruptPriority()
-    {
-        if (buttonReleased && base.fixedAge >= minDuration)
+        public override void OnExit()
         {
-            return InterruptPriority.Any;
+            base.OnExit();
         }
-        return InterruptPriority.Skill;
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            buttonReleased |= !base.inputBank.skill1.down;
+            if (base.fixedAge >= maxDuration && base.isAuthority)
+            {
+                outer.SetNextStateToMain();
+            }
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            if (buttonReleased && base.fixedAge >= minDuration)
+            {
+                return InterruptPriority.Any;
+            }
+            return InterruptPriority.Skill;
+        }
     }
 }
