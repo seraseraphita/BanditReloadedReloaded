@@ -17,7 +17,7 @@ namespace EntityStates.BanditReloadedReloaded
 
         public static string stopCloakSoundString = "Play_bandit_shift_end";
 
-        public static GameObject smokescreenEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/SmokescreenEffect.prefab").WaitForCompletion();
+        public static GameObject smokescreenEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2SmokeBomb.prefab").WaitForCompletion();
 
         public static Material destealthMaterial = Addressables.LoadAssetAsync<Material>("RoR2/Base/Bandit2/matDestealth.mat").WaitForCompletion();
 

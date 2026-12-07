@@ -1,6 +1,7 @@
 ﻿using RoR2;
 using RoR2.Projectile;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
 namespace BanditReloadedReloaded
@@ -10,7 +11,7 @@ namespace BanditReloadedReloaded
     {
         public float blastRadius = 3f;
         public float ticksPerSecond = 2f;
-        public GameObject blastEffectPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/ImpactEffects/ExplosionVFX");
+        public GameObject blastEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/ExplosionVFX.prefab").WaitForCompletion();
 
         private bool stuckOnce;
         private float timer;
@@ -72,7 +73,7 @@ namespace BanditReloadedReloaded
         public void DoBlastAttackServer()
         {
             if (!stuckOnce) return;
-            DamageTypeCombo damageType = DamageType.Generic;
+            DamageTypeCombo damageType = DamageType.IgniteOnHit;
             damageType.damageSource = DamageSource.Special;
             new BlastAttack()
             {

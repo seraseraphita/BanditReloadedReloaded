@@ -1,6 +1,7 @@
 ﻿using R2API;
 using RoR2;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace BanditReloadedReloaded
 {
@@ -13,7 +14,7 @@ namespace BanditReloadedReloaded
 
         public static void Init()
         {
-            GameObject sourceBodyPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/BanditBody");
+            GameObject sourceBodyPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/BanditBody.prefab").WaitForCompletion();
             if (!sourceBodyPrefab)
             {
                 Debug.LogError("failed to load banditbody!");
@@ -30,10 +31,21 @@ namespace BanditReloadedReloaded
                 body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
                 body.subtitleNameToken = "CLASSICBANDIT_BODY_SUBTITLE";
                 body.portraitIcon = Assets.mainAssetBundle.LoadAsset<Texture>("texClassicBanditIcon");
-                body.preferredPodPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod");
+                body.baseMaxHealth = 110f;
+                body.levelMaxHealth = 33f;
+                body.baseRegen = 1f;
+                body.levelRegen = 0.2f;
+                body.preferredPodPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/SurvivorPod/SurvivorPod.prefab").WaitForCompletion();
             }
 
             ContentAddition.AddBody(ClassicBanditBodyPrefab);
+
+            //this is so fucking lazy even down to this just randomly being pasted in here i should do better. i will not however
+            GameObject master = PrefabAPI.InstantiateClone(
+            Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/CommandoMonsterMaster.prefab").WaitForCompletion(),
+            "ClassicBanditMonsterMaster", true);
+            master.GetComponent<CharacterMaster>().bodyPrefab = ClassicBanditBodyPrefab;
+            ContentAddition.AddMaster(master);
 
             ModelLocator modelLocator = ClassicBanditBodyPrefab.GetComponent<ModelLocator>();
             if (modelLocator && modelLocator.modelTransform)

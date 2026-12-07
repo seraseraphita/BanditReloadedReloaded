@@ -23,9 +23,12 @@ namespace BanditReloadedReloaded
             ClassicBanditThermite.AddComponent<ThermiteDamageComponent>();
 
             ClassicBanditThermite.GetComponent<SphereCollider>().radius = 0.5f;
+            ClassicBanditThermite.GetComponent<Rigidbody>().useGravity = true;
 
             var ps = ClassicBanditThermite.GetComponent<ProjectileSimple>();
             ps.lifetime = 30f;
+            ps.desiredForwardSpeed = 90f;
+            ps.updateAfterFiring = false;
 
             Thermite.projectilePrefab = ClassicBanditThermite;
         }

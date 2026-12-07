@@ -179,7 +179,7 @@ namespace BanditReloadedReloaded
             thermiteDef.fullRestockOnAssign = true;
             thermiteDef.resetCooldownTimerOnUse = false;
             thermiteDef.mustKeyPress = false;
-            thermiteDef.keywordTokens = Array.Empty<string>();
+            thermiteDef.keywordTokens = new string[] { "KEYWORD_IGNITE" };
             ContentAddition.AddSkillDef(thermiteDef);
 
             specialFamily.variants = new SkillFamily.Variant[]
