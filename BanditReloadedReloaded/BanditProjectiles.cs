@@ -31,6 +31,7 @@ namespace BanditReloadedReloaded
             ps.updateAfterFiring = false;
 
             Thermite.projectilePrefab = ClassicBanditThermite;
+            ContentAddition.AddProjectile(ClassicBanditThermite);
         }
     }
 }

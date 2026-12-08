@@ -14,6 +14,7 @@ namespace BanditReloadedReloaded
         public static void Init(GameObject bodyPrefab)
         {
             ContentAddition.AddEntityState<Blast>(out _);
+            ContentAddition.AddEntityState<Scatter>(out _);
             ContentAddition.AddEntityState<PrepLightsOut>(out _);
             ContentAddition.AddEntityState<FireLightsOut>(out _);
             ContentAddition.AddEntityState<Smokebomb>(out _);
@@ -62,9 +63,36 @@ namespace BanditReloadedReloaded
             blastDef.keywordTokens = new string[] { "KEYWORD_RAPID" };
             ContentAddition.AddSkillDef(blastDef);
 
+            SkillDef scatterDef = SkillDef.CreateInstance<SkillDef>();
+            blastDef.skillName = "ClassicBanditScatter";
+            ((ScriptableObject)scatterDef).name = scatterDef.skillName;
+            scatterDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
+            scatterDef.skillNameToken = "CLASSICBANDIT_SCATTER_NAME";
+            scatterDef.skillDescriptionToken = "CLASSICBANDIT_SCATTER_DESC";
+            scatterDef.activationState = new SerializableEntityStateType(typeof(Scatter));
+            scatterDef.activationStateMachineName = "Weapon";
+            scatterDef.interruptPriority = InterruptPriority.Any;
+            scatterDef.baseRechargeInterval = 1.4f;
+            scatterDef.baseMaxStock = 6;
+            scatterDef.rechargeStock = 6;
+            scatterDef.requiredStock = 1;
+            scatterDef.stockToConsume = 1;
+            scatterDef.isCombatSkill = true;
+            scatterDef.cancelSprintingOnActivation = true;
+            scatterDef.canceledFromSprinting = false;
+            scatterDef.forceSprintDuringState = false;
+            scatterDef.beginSkillCooldownOnSkillEnd = false;
+            scatterDef.fullRestockOnAssign = true;
+            scatterDef.resetCooldownTimerOnUse = true;
+            scatterDef.mustKeyPress = false;
+            scatterDef.attackSpeedBuffsRestockSpeed = true;
+            scatterDef.keywordTokens = new string[] { "KEYWORD_RAPID" };
+            ContentAddition.AddSkillDef(scatterDef);
+
             primaryFamily.variants = new SkillFamily.Variant[]
             {
-                new SkillFamily.Variant { skillDef = blastDef }
+                new SkillFamily.Variant { skillDef = blastDef },
+                new SkillFamily.Variant { skillDef = scatterDef }
             };
 
             sk.primary.SetFieldValue("_skillFamily", primaryFamily);

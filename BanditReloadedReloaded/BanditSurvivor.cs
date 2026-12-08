@@ -31,6 +31,7 @@ namespace BanditReloadedReloaded
                 body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
                 body.subtitleNameToken = "CLASSICBANDIT_BODY_SUBTITLE";
                 body.portraitIcon = Assets.mainAssetBundle.LoadAsset<Texture>("texClassicBanditIcon");
+                body.defaultCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/BanditCrosshair.prefab").WaitForCompletion();
                 body.baseMaxHealth = 110f;
                 body.levelMaxHealth = 33f;
                 body.baseRegen = 1f;

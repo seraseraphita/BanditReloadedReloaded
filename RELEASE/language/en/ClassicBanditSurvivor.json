@@ -9,6 +9,9 @@
 	"CLASSICBANDIT_BLAST_NAME": "Blast",
 	"CLASSICBANDIT_BLAST_DESC": "<style=cIsUtility>Rapid</style>. Fire a slug for <style=cIsDamage>260% damage</style>. Can hold up to 8 bullets.",
 	
+	"CLASSICBANDIT_SCATTER_NAME": "Scatter",
+	"CLASSICBANDIT_SCATTER_DESC": "<style=cIsUtility>Rapid</style>. Fire a volley of piercing flechettes for <style=cIsDamage>8x70%</style>. Can hold up to 6 bullets.",
+	
 	"CLASSICBANDIT_LIGHTSOUT_NAME": "Lights Out",
 	"CLASSICBANDIT_LIGHTSOUT_DESC": "<style=cIsDamage>Slayer</style>. Fire a persuader shot for <style=cIsDamage>600% damage</style>. Kills <style=cIsUtility>reset all your cooldowns</style>.",
 	
