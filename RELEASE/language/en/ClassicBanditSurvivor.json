@@ -19,7 +19,7 @@
 	"CLASSICBANDIT_SMOKEBOMB_DESC": "<style=cIsUtility>Turn invisible</style>. After 3 seconds or after using another ability, surprise and <style=cIsDamage>stun enemies for 200% damage</style>.",
 	
 	"CLASSICBANDIT_THERMITE_NAME": "Thermite Bomb",
-	"CLASSICBANDIT_THERMITE_DESC": "<style=cIsDamage>Ignite</style>. Toss a thermite grenade that deals <style=cIsDamage>240% damage per second</style> for 10 seconds. Tick rate increases with attack speed.",
+	"CLASSICBANDIT_THERMITE_DESC": "<style=cIsDamage>Ignite</style>. Toss a thermite grenade that deals <style=cIsDamage>160% damage per second</style> for 10 seconds. Tick rate increases with attack speed.",
 
   }
 }

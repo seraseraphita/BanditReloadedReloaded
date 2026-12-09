@@ -10,7 +10,7 @@ namespace EntityStates.BanditReloadedReloaded
     {
         public static GameObject effectPrefab;
         public static GameObject projectilePrefab;
-        public static float damageCoefficient = 2.4f;
+        public static float damageCoefficient = 1.6f;
         public static float force = 0;
         public static float selfForce = 0;
         public static float baseDuration = 0.5f;

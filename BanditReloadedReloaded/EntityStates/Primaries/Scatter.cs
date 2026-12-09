@@ -14,7 +14,7 @@ namespace EntityStates.BanditReloadedReloaded
         public static float baseMaxDuration = 0.625f;
         public static float baseMinDuration = 0.4f;
         public static float damageCoefficient = 0.7f;
-        public static string attackSoundString = "Play_bandit_M1_shot";
+        public static string attackSoundString = "Play_commando_M1";
         public static float spreadBloomValue = 0.35f;
         private float maxDuration;
         private float minDuration;
@@ -58,6 +58,7 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
                 bulletAttack.HitEffectNormal = false;
                 bulletAttack.radius = 0.3f;
+                bulletAttack.stopperMask = LayerIndex.world.mask;
                 bulletAttack.damageType = DamageTypeCombo.GenericPrimary;
                 bulletAttack.Fire();
             }

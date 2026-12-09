@@ -23,6 +23,7 @@ namespace BanditReloadedReloaded
 
             ClassicBanditBodyPrefab = PrefabAPI.InstantiateClone(sourceBodyPrefab, "ClassicBanditBody", true);
             ClassicBanditBodyPrefab.AddComponent<HidePistolMesh>();
+            ClassicBanditBodyPrefab.AddComponent<KeyItemSlot>();
 
             CharacterBody body = ClassicBanditBodyPrefab.GetComponent<CharacterBody>();
             if (body)

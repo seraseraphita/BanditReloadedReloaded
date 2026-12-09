@@ -46,7 +46,7 @@ namespace BanditReloadedReloaded
             blastDef.activationState = new SerializableEntityStateType(typeof(Blast));
             blastDef.activationStateMachineName = "Weapon";
             blastDef.interruptPriority = InterruptPriority.Any;
-            blastDef.baseRechargeInterval = 1.4f;
+            blastDef.baseRechargeInterval = 1.7f;
             blastDef.baseMaxStock = 8;
             blastDef.rechargeStock = 8;
             blastDef.requiredStock = 1;
@@ -72,7 +72,7 @@ namespace BanditReloadedReloaded
             scatterDef.activationState = new SerializableEntityStateType(typeof(Scatter));
             scatterDef.activationStateMachineName = "Weapon";
             scatterDef.interruptPriority = InterruptPriority.Any;
-            scatterDef.baseRechargeInterval = 1.4f;
+            scatterDef.baseRechargeInterval = 1.7f;
             scatterDef.baseMaxStock = 6;
             scatterDef.rechargeStock = 6;
             scatterDef.requiredStock = 1;
