@@ -29,6 +29,11 @@ namespace BanditReloadedReloaded
             {
                 CharacterBody ownerBody = projectileController.owner.GetComponent<CharacterBody>();
                 if (ownerBody) attackSpeed = ownerBody.attackSpeed;
+                ItemIndex scepter = ItemCatalog.FindItemIndex("ITEM_ANCIENT_SCEPTER");
+                if (scepter != ItemIndex.None && ownerBody.inventory && ownerBody.inventory.GetItemCountEffective(scepter) > 0)
+                {
+                    blastRadius *= 2f;
+                }
             }
 
             tickInterval = 1f / (ticksPerSecond * attackSpeed);

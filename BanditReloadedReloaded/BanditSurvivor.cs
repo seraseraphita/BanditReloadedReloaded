@@ -1,4 +1,5 @@
-﻿using R2API;
+﻿using BanditReloadedReloaded.Components.Dynamite;
+using R2API;
 using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -24,6 +25,8 @@ namespace BanditReloadedReloaded
             ClassicBanditBodyPrefab = PrefabAPI.InstantiateClone(sourceBodyPrefab, "ClassicBanditBody", true);
             ClassicBanditBodyPrefab.AddComponent<HidePistolMesh>();
             ClassicBanditBodyPrefab.AddComponent<KeyItemSlot>();
+            ClassicBanditBodyPrefab.AddComponent<DynamiteNetworkCommands>();
+
 
             CharacterBody body = ClassicBanditBodyPrefab.GetComponent<CharacterBody>();
             if (body)

@@ -1,4 +1,5 @@
-﻿using EntityStates;
+﻿using BanditReloadedReloaded.EntityStates.Secondaries.LightsOut;
+using EntityStates;
 using EntityStates.BanditReloadedReloaded;
 using R2API;
 using R2API.Utils;
@@ -14,11 +15,12 @@ namespace BanditReloadedReloaded
         public static void Init(GameObject bodyPrefab)
         {
             ContentAddition.AddEntityState<Blast>(out _);
-            ContentAddition.AddEntityState<Scatter>(out _);
+            //ContentAddition.AddEntityState<Scatter>(out _);
             ContentAddition.AddEntityState<PrepLightsOut>(out _);
             ContentAddition.AddEntityState<FireLightsOut>(out _);
             ContentAddition.AddEntityState<Smokebomb>(out _);
             ContentAddition.AddEntityState<Thermite>(out _);
+            ContentAddition.AddEntityState<DynamiteToss>(out _);
 
             SkillLocator sk = bodyPrefab.GetComponent<SkillLocator>();
             if (sk)
@@ -63,7 +65,7 @@ namespace BanditReloadedReloaded
             blastDef.keywordTokens = new string[] { "KEYWORD_RAPID" };
             ContentAddition.AddSkillDef(blastDef);
 
-            SkillDef scatterDef = SkillDef.CreateInstance<SkillDef>();
+            /*SkillDef scatterDef = SkillDef.CreateInstance<SkillDef>();
             blastDef.skillName = "ClassicBanditScatter";
             ((ScriptableObject)scatterDef).name = scatterDef.skillName;
             scatterDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
@@ -87,12 +89,12 @@ namespace BanditReloadedReloaded
             scatterDef.mustKeyPress = false;
             scatterDef.attackSpeedBuffsRestockSpeed = true;
             scatterDef.keywordTokens = new string[] { "KEYWORD_RAPID" };
-            ContentAddition.AddSkillDef(scatterDef);
+            ContentAddition.AddSkillDef(scatterDef);*/
 
             primaryFamily.variants = new SkillFamily.Variant[]
             {
                 new SkillFamily.Variant { skillDef = blastDef },
-                new SkillFamily.Variant { skillDef = scatterDef }
+                //new SkillFamily.Variant { skillDef = scatterDef }
             };
 
             sk.primary.SetFieldValue("_skillFamily", primaryFamily);
@@ -159,7 +161,7 @@ namespace BanditReloadedReloaded
             smokebombDef.rechargeStock = 1;
             smokebombDef.requiredStock = 1;
             smokebombDef.stockToConsume = 1;
-            smokebombDef.isCombatSkill = true;
+            smokebombDef.isCombatSkill = false;
             smokebombDef.cancelSprintingOnActivation = false;
             smokebombDef.canceledFromSprinting = false;
             smokebombDef.forceSprintDuringState = false;
@@ -210,9 +212,35 @@ namespace BanditReloadedReloaded
             thermiteDef.keywordTokens = new string[] { "KEYWORD_IGNITE" };
             ContentAddition.AddSkillDef(thermiteDef);
 
+            SkillDef dynamiteDef = SkillDef.CreateInstance<SkillDef>();
+            dynamiteDef.skillName = "ClassicBanditDynamite";
+            ((ScriptableObject)dynamiteDef).name = dynamiteDef.skillName;
+            dynamiteDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texDynamiteIcon");
+            dynamiteDef.skillNameToken = "CLASSICBANDIT_DYNAMITE_NAME";
+            dynamiteDef.skillDescriptionToken = "CLASSICBANDIT_DYNAMITE_DESC";
+            dynamiteDef.activationState = new SerializableEntityStateType(typeof(DynamiteToss));
+            dynamiteDef.activationStateMachineName = "Weapon";
+            dynamiteDef.interruptPriority = InterruptPriority.Skill;
+            dynamiteDef.baseRechargeInterval = 10f;
+            dynamiteDef.baseMaxStock = 1;
+            dynamiteDef.rechargeStock = 1;
+            dynamiteDef.requiredStock = 1;
+            dynamiteDef.stockToConsume = 1;
+            dynamiteDef.isCombatSkill = true;
+            dynamiteDef.cancelSprintingOnActivation = true;
+            dynamiteDef.canceledFromSprinting = false;
+            dynamiteDef.forceSprintDuringState = false;
+            dynamiteDef.beginSkillCooldownOnSkillEnd = false;
+            dynamiteDef.fullRestockOnAssign = true;
+            dynamiteDef.resetCooldownTimerOnUse = false;
+            dynamiteDef.mustKeyPress = false;
+            dynamiteDef.keywordTokens = new string[] { "KEYWORD_IGNITE" };
+            ContentAddition.AddSkillDef(dynamiteDef);
+
             specialFamily.variants = new SkillFamily.Variant[]
             {
-                new SkillFamily.Variant { skillDef = thermiteDef }
+                new SkillFamily.Variant { skillDef = thermiteDef },
+                new SkillFamily.Variant { skillDef = dynamiteDef }
             };
 
             sk.special.SetFieldValue("_skillFamily", specialFamily);

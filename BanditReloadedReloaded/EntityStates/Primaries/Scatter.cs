@@ -15,7 +15,7 @@ namespace EntityStates.BanditReloadedReloaded
         public static float baseMinDuration = 0.4f;
         public static float damageCoefficient = 0.7f;
         public static string attackSoundString = "Play_commando_M1";
-        public static float spreadBloomValue = 0.35f;
+        public static float spreadBloomValue = 0.5f;
         private float maxDuration;
         private float minDuration;
         private static int FireShotgunStateHash = Animator.StringToHash("FireShotgun");
@@ -45,10 +45,10 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.weapon = base.gameObject;
                 bulletAttack.origin = aimRay.origin;
                 bulletAttack.aimVector = aimRay.direction;
-                bulletAttack.minSpread = 2.5f;
+                bulletAttack.minSpread = 5f;
                 bulletAttack.maxSpread = base.characterBody.spreadBloomAngle;
-                bulletAttack.bulletCount = 8;
-                bulletAttack.procCoefficient = 0.75f;
+                bulletAttack.bulletCount = 6;
+                bulletAttack.procCoefficient = 0.6f;
                 bulletAttack.damage = this.damageStat * damageCoefficient;
                 bulletAttack.force = 200;
                 bulletAttack.falloffModel = BulletAttack.FalloffModel.DefaultBullet;
@@ -58,9 +58,29 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
                 bulletAttack.HitEffectNormal = false;
                 bulletAttack.radius = 0.3f;
-                bulletAttack.stopperMask = LayerIndex.world.mask;
                 bulletAttack.damageType = DamageTypeCombo.GenericPrimary;
                 bulletAttack.Fire();
+
+                BulletAttack mainbullet = new BulletAttack();
+                mainbullet.owner = base.gameObject;
+                mainbullet.weapon = base.gameObject;
+                mainbullet.origin = aimRay.origin;
+                mainbullet.aimVector = aimRay.direction;
+                mainbullet.minSpread = 0f;
+                mainbullet.maxSpread = base.characterBody.spreadBloomAngle;
+                mainbullet.bulletCount = 1;
+                mainbullet.procCoefficient = 0.6f;
+                mainbullet.damage = this.damageStat * damageCoefficient;
+                mainbullet.force = 200;
+                mainbullet.falloffModel = BulletAttack.FalloffModel.DefaultBullet;
+                mainbullet.tracerEffectPrefab = tracerEffectPrefab;
+                mainbullet.muzzleName = muzzleName;
+                mainbullet.hitEffectPrefab = hitEffectPrefab;
+                mainbullet.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
+                mainbullet.HitEffectNormal = false;
+                mainbullet.radius = 0.3f;
+                mainbullet.damageType = DamageTypeCombo.GenericPrimary;
+                mainbullet.Fire();
             }
             base.characterBody.AddSpreadBloom(spreadBloomValue);
         }

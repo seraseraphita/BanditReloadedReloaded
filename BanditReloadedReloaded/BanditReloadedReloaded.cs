@@ -4,14 +4,15 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//BIG TODOS: set up logbook lore(?), add survariants compat, add alt skills, scepter support
+//BIG TODOS: add alt skills, scepter support 
+//little guppy todos: set up logbook lore(?), add survariants compat
 namespace BanditReloadedReloaded
 {
 
     [BepInDependency(R2API.R2API.PluginGUID)]
     [BepInDependency(R2API.PrefabAPI.PluginGUID)]
     [BepInDependency(R2API.LanguageAPI.PluginGUID)]
-    [BepInDependency("pseudopulse.Survariants", BepInDependency.DependencyFlags.SoftDependency)]
+    //[BepInDependency("pseudopulse.Survariants", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 
     public class BanditReloadedReloaded : BaseUnityPlugin
@@ -26,7 +27,8 @@ namespace BanditReloadedReloaded
         {
             Files.Init(Info);                          
             LanguageTokens.RegisterLanguageTokens();
-            BanditProjectiles.Init();
+            BanditProjectiles.RegisterProjectiles();
+            Hooks.AddHooks();
             Assets.Initialize();
             BanditSurvivor.Init();
             SkillSetup.Init(BanditSurvivor.ClassicBanditBodyPrefab);

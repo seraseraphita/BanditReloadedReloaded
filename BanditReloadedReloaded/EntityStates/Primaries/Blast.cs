@@ -11,7 +11,7 @@ namespace EntityStates.BanditReloadedReloaded
         public static GameObject effectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/MuzzleflashBanditPistol.prefab").WaitForCompletion();
         public static GameObject hitEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/HitsparkBanditPistol.prefab").WaitForCompletion();
         public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
-        public static float baseMaxDuration = 0.25f;
+        public static float baseMaxDuration = 0.2f;
         public static float baseMinDuration = 0.05f;
         public static float damageCoefficient = 2.6f;
         public static string attackSoundString = "Play_bandit_M1_shot";
