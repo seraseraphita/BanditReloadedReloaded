@@ -3,33 +3,24 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace EntityStates.SS2UStates.Nemmando
+namespace EntityStates.BanditReloadedReloaded
 {
     public class AssassinateFire : BaseState
     {
         public float charge;
 
-        public static float damageCoefficient = 1.2f;   //was 0.6
-        public static float procCoefficient = 0.5f;
-        public static uint bulletCountPerShot = 4;  //was 8
-        public static float range = 128f;
-        public static float maxSpread = 12f; //was 30
-        public static int minBulletCount = 2;
-        public static int maxBulletCount = 5;   //was 6
+        public static float minDamageCoefficient = 2.5f;
+        public static float maxDamageCoefficient = 17f;
+        public static float minSelfKnockback = -1800f;
+        public static float maxSelfKnockback = -3600f;
+        public static float range = 2000f;
+        public static float maxSpread = 0f;
 
         public static float baseDuration = 0.8f;
-        public static float minTimeBetweenShots = 0.2f;
-        public static float maxTimeBetweenShots = 0.075f;
         public static float recoil = 3f;
 
-
-        private int totalBulletsFired;
-        private int bulletCount;
         public float stopwatchBetweenShots;
-        private Animator modelAnimator;
-        private Transform modelTransform;
         private float duration;
-        private float durationBetweenShots;
 
         private bool isCrit;
 
@@ -40,29 +31,35 @@ namespace EntityStates.SS2UStates.Nemmando
         public override void OnEnter()
         {
             base.OnEnter();
-            base.characterBody.SetSpreadBloom(0.2f, false);
             base.characterBody.isSprinting = false;
-            this.duration = AssassinateFire.baseDuration;
-            this.bulletCount = 1;
-            this.modelAnimator = base.GetModelAnimator();
-            this.modelTransform = base.GetModelTransform();
+            this.duration = baseDuration / attackSpeedStat;
             base.characterBody.SetAimTimer(2f);
-            base.characterBody.outOfCombatStopwatch = 0f;
+            ApplySelfKnockback();
 
             isCrit = base.RollCrit();
 
             this.FireBullet();
         }
 
+        public void ApplySelfKnockback()
+        {
+            if (base.isAuthority && base.characterBody && base.characterMotor && !base.characterMotor.isGrounded)
+            {
+                if (base.characterMotor.velocity.y < 0f) base.characterMotor.velocity.y = 0f;
+                base.characterMotor.ApplyForce(Mathf.Lerp(minSelfKnockback, maxSelfKnockback, charge) * base.GetAimRay().direction, true, false);
+            }
+            
+        }
+
         private void FireBullet()
         {
-            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
-            Ray aimRay = aimRayInfo.ray;
-            string muzzleName = "Muzzle";
+            Ray aimRay = GetAimRay();
+            string muzzleName = "MuzzleShotgun";
 
             EffectManager.SimpleMuzzleFlash(EntityStates.Commando.CommandoWeapon.FireBarrage.effectPrefab, base.gameObject, muzzleName, false);
-            base.PlayCrossfade("UpperBody, Override", "Special", "Special.rate", this.durationBetweenShots, 0.05f);
-            Util.PlaySound("SS2UNemmandoSubmissionFire", base.gameObject);
+            base.PlayAnimation("Gesture, Additive", "FireShotgun", "FireShotgun.playbackRate", this.duration * 0.8f);
+            base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.duration * 0.8f);
+            Util.PlaySound("Play_bandit_M2_shot", base.gameObject);
 
             base.AddRecoil(-0.8f * AssassinateFire.recoil, -1f * AssassinateFire.recoil, -0.1f * AssassinateFire.recoil, 0.15f * AssassinateFire.recoil);
 
@@ -78,7 +75,7 @@ namespace EntityStates.SS2UStates.Nemmando
                     minSpread = 0,
                     maxSpread = AssassinateFire.maxSpread,
                     bulletCount = 1,
-                    damage = AssassinateFire.damageCoefficient * this.damageStat,
+                    damage = Mathf.Lerp(AssassinateFire.minDamageCoefficient, AssassinateFire.maxDamageCoefficient, charge) * this.damageStat,
                     force = 500,
                     tracerEffectPrefab = AssassinateFire.tracerEffectPrefab,
                     muzzleName = muzzleName,
@@ -91,15 +88,14 @@ namespace EntityStates.SS2UStates.Nemmando
                     spreadYawScale = 0.5f,
                     procChainMask = default(ProcChainMask),
                     procCoefficient = 1f,
-                    falloffModel = BulletAttack.FalloffModel.DefaultBullet,
+                    falloffModel = BulletAttack.FalloffModel.None,
                     maxDistance = AssassinateFire.range
                 };
                 bullet.damageType.damageSource = DamageSource.Utility;
                 bullet.Fire();
             }
 
-            base.characterBody.AddSpreadBloom(2f * EntityStates.Commando.CommandoWeapon.FireBarrage.spreadBloomValue);
-            this.totalBulletsFired++;
+            base.characterBody.AddSpreadBloom(2f);
         }
 
         public override void OnExit()
@@ -107,6 +103,14 @@ namespace EntityStates.SS2UStates.Nemmando
             base.OnExit();
         }
 
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (base.fixedAge >= duration && base.isAuthority)
+            {
+                outer.SetNextStateToMain();
+            }
+        }
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {

@@ -16,9 +16,14 @@ namespace BanditReloadedReloaded
         {
             ContentAddition.AddEntityState<Blast>(out _);
             //ContentAddition.AddEntityState<Scatter>(out _);
+
             ContentAddition.AddEntityState<PrepLightsOut>(out _);
             ContentAddition.AddEntityState<FireLightsOut>(out _);
+
             ContentAddition.AddEntityState<Smokebomb>(out _);
+            ContentAddition.AddEntityState<AssassinateCharge>(out _);
+            ContentAddition.AddEntityState<AssassinateFire>(out _);
+
             ContentAddition.AddEntityState<Thermite>(out _);
             ContentAddition.AddEntityState<DynamiteToss>(out _);
 
@@ -172,9 +177,35 @@ namespace BanditReloadedReloaded
             smokebombDef.keywordTokens = Array.Empty<string>();
             ContentAddition.AddSkillDef(smokebombDef);
 
+            SkillDef assassinateDef = SkillDef.CreateInstance<SkillDef>();
+            assassinateDef.skillName = "ClassicBanditAssassinate";
+            ((ScriptableObject)assassinateDef).name = assassinateDef.skillName;
+            assassinateDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texLightsOutIcon");
+            assassinateDef.skillNameToken = "CLASSICBANDIT_ASSASSINATE_NAME";
+            assassinateDef.skillDescriptionToken = "CLASSICBANDIT_ASSASSINATE_DESC";
+            assassinateDef.activationState = new SerializableEntityStateType(typeof(AssassinateCharge));
+            assassinateDef.activationStateMachineName = "Weapon";
+            assassinateDef.interruptPriority = InterruptPriority.Skill;
+            assassinateDef.baseRechargeInterval = 7f;
+            assassinateDef.baseMaxStock = 1;
+            assassinateDef.rechargeStock = 1;
+            assassinateDef.requiredStock = 1;
+            assassinateDef.stockToConsume = 1;
+            assassinateDef.isCombatSkill = false;
+            assassinateDef.cancelSprintingOnActivation = false;
+            assassinateDef.canceledFromSprinting = false;
+            assassinateDef.forceSprintDuringState = false;
+            assassinateDef.beginSkillCooldownOnSkillEnd = true;
+            assassinateDef.fullRestockOnAssign = true;
+            assassinateDef.resetCooldownTimerOnUse = false;
+            assassinateDef.mustKeyPress = false;
+            assassinateDef.keywordTokens = Array.Empty<string>();
+            ContentAddition.AddSkillDef(assassinateDef);
+
             utilityFamily.variants = new SkillFamily.Variant[]
             {
-                new SkillFamily.Variant { skillDef = smokebombDef }
+                new SkillFamily.Variant { skillDef = smokebombDef },
+                new SkillFamily.Variant { skillDef = assassinateDef }
             };
 
             sk.utility.SetFieldValue("_skillFamily", utilityFamily);

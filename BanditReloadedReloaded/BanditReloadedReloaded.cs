@@ -4,7 +4,7 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//BIG TODOS: add alt skills, scepter support 
+//BIG TODOS: add alt skills, forced's IDRS, scepter support when that gets recompiled 
 //little guppy todos: set up logbook lore(?), add survariants compat
 namespace BanditReloadedReloaded
 {
@@ -21,7 +21,7 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.2.0";
+        public const string PluginVersion = "0.3.0";
 
         public void Awake()
         {

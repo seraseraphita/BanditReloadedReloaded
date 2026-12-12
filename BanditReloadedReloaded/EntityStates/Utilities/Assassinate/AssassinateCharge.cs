@@ -2,16 +2,13 @@
 using RoR2;
 using UnityEngine;
 
-namespace EntityStates.SS2UStates.Nemmando
+namespace EntityStates.BanditReloadedReloaded
 {
     public class AssassinateCharge : BaseSkillState
     {
         public static float baseChargeDuration = 1.5f;
 
         private float chargeDuration;
-        private ChildLocator childLocator;
-        private Animator animator;
-        private Transform modelBaseTransform;
         private uint chargePlayID;
         private bool hasFinishedCharging;
         private GameObject chargeEffect;
@@ -21,15 +18,10 @@ namespace EntityStates.SS2UStates.Nemmando
             base.OnEnter();
             base.StartAimMode(3f);
             this.chargeDuration = AssassinateCharge.baseChargeDuration / this.attackSpeedStat;
-            this.childLocator = base.GetModelChildLocator();
-            this.modelBaseTransform = base.GetModelBaseTransform();
-            this.animator = base.GetModelAnimator();
+            base.PlayAnimation("Gesture, Additive", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
+            base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
             this.hasFinishedCharging = false;
-            this.chargePlayID = Util.PlaySound("SS2UNemmandoSubmissionCharge", base.gameObject);
-
-            this.chargeEffect = this.childLocator.FindChild("GunChargeEffect").gameObject;
-
-            if (this.chargeEffect) this.chargeEffect.SetActive(true);
+            this.chargePlayID = Util.PlaySound("Play_item_proc_crit_cooldown", base.gameObject);
         }
 
         public override void FixedUpdate()
@@ -42,7 +34,7 @@ namespace EntityStates.SS2UStates.Nemmando
                 if (!this.hasFinishedCharging)
                 {
                     this.hasFinishedCharging = true;
-                    Util.PlaySound("SS2UNemmandoSubmissionReady", base.gameObject);
+                    Util.PlaySound("Play_item_use_lighningArm", base.gameObject);
                 }
             }
 
