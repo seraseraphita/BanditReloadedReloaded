@@ -71,7 +71,7 @@ namespace BanditReloadedReloaded
             ContentAddition.AddSkillDef(blastDef);
 
             /*SkillDef scatterDef = SkillDef.CreateInstance<SkillDef>();
-            blastDef.skillName = "ClassicBanditScatter";
+            scatterDef.skillName = "ClassicBanditScatter";
             ((ScriptableObject)scatterDef).name = scatterDef.skillName;
             scatterDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
             scatterDef.skillNameToken = "CLASSICBANDIT_SCATTER_NAME";

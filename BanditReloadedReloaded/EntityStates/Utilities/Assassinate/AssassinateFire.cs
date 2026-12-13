@@ -7,10 +7,12 @@ namespace EntityStates.BanditReloadedReloaded
 {
     public class AssassinateFire : BaseState
     {
+        public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
+        public static GameObject muzzleFlashEffect = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/ImpactEffects/FusionCellExplosion");
+        public static GameObject impactEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/HitsparkCommando.prefab").WaitForCompletion();
         public float charge;
-
-        public static float minDamageCoefficient = 2.5f;
-        public static float maxDamageCoefficient = 17f;
+        public static float minDamageCoefficient = 5f;
+        public static float maxDamageCoefficient = 15f;
         public static float minSelfKnockback = -1800f;
         public static float maxSelfKnockback = -3600f;
         public static float range = 2000f;
@@ -23,10 +25,6 @@ namespace EntityStates.BanditReloadedReloaded
         private float duration;
 
         private bool isCrit;
-
-        public static GameObject tracerEffectPrefab;
-        public static GameObject muzzleFlashEffect = LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/ImpactEffects/FusionCellExplosion");
-        public static GameObject impactEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/HitsparkCommando.prefab").WaitForCompletion();
 
         public override void OnEnter()
         {

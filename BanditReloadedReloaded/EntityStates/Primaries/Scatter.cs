@@ -47,7 +47,7 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.aimVector = aimRay.direction;
                 bulletAttack.minSpread = 5f;
                 bulletAttack.maxSpread = base.characterBody.spreadBloomAngle;
-                bulletAttack.bulletCount = 6;
+                bulletAttack.bulletCount = 7;
                 bulletAttack.procCoefficient = 0.6f;
                 bulletAttack.damage = this.damageStat * damageCoefficient;
                 bulletAttack.force = 200;
@@ -58,29 +58,8 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
                 bulletAttack.HitEffectNormal = false;
                 bulletAttack.radius = 0.3f;
-                bulletAttack.damageType = DamageTypeCombo.GenericPrimary;
+                bulletAttack.damageType = DamageTypeCombo.GenericSecondary;
                 bulletAttack.Fire();
-
-                BulletAttack mainbullet = new BulletAttack();
-                mainbullet.owner = base.gameObject;
-                mainbullet.weapon = base.gameObject;
-                mainbullet.origin = aimRay.origin;
-                mainbullet.aimVector = aimRay.direction;
-                mainbullet.minSpread = 0f;
-                mainbullet.maxSpread = base.characterBody.spreadBloomAngle;
-                mainbullet.bulletCount = 1;
-                mainbullet.procCoefficient = 0.6f;
-                mainbullet.damage = this.damageStat * damageCoefficient;
-                mainbullet.force = 200;
-                mainbullet.falloffModel = BulletAttack.FalloffModel.DefaultBullet;
-                mainbullet.tracerEffectPrefab = tracerEffectPrefab;
-                mainbullet.muzzleName = muzzleName;
-                mainbullet.hitEffectPrefab = hitEffectPrefab;
-                mainbullet.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
-                mainbullet.HitEffectNormal = false;
-                mainbullet.radius = 0.3f;
-                mainbullet.damageType = DamageTypeCombo.GenericPrimary;
-                mainbullet.Fire();
             }
             base.characterBody.AddSpreadBloom(spreadBloomValue);
         }

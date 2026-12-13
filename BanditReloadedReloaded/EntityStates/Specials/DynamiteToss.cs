@@ -10,9 +10,9 @@ namespace EntityStates.BanditReloadedReloaded
 {
     public class DynamiteToss : BaseState
     {
-        public static float damageCoefficient = 7f;
         public static GameObject projectilePrefab;
-        public static float baseDuration = 0.5f;
+        public static float damageCoefficient = 7f;
+        public static float baseDuration = 0.3f;
         private float duration;
 
         public override void OnEnter()

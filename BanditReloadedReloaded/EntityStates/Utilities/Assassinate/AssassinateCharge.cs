@@ -20,8 +20,8 @@ namespace EntityStates.BanditReloadedReloaded
             this.chargeDuration = AssassinateCharge.baseChargeDuration / this.attackSpeedStat;
             base.PlayAnimation("Gesture, Additive", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
             base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
-            this.hasFinishedCharging = false;
-            this.chargePlayID = Util.PlaySound("Play_item_proc_crit_cooldown", base.gameObject);
+            this.hasFinishedCharging = false; 
+            this.chargePlayID = Util.PlaySound("Play_item_use_lighningArm", base.gameObject);
         }
 
         public override void FixedUpdate()
@@ -34,7 +34,7 @@ namespace EntityStates.BanditReloadedReloaded
                 if (!this.hasFinishedCharging)
                 {
                     this.hasFinishedCharging = true;
-                    Util.PlaySound("Play_item_use_lighningArm", base.gameObject);
+                    Util.PlaySound("Play_item_proc_crit_cooldown", base.gameObject);
                 }
             }
 
