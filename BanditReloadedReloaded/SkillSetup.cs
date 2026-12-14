@@ -49,7 +49,7 @@ namespace BanditReloadedReloaded
             SkillDef blastDef = SkillDef.CreateInstance<SkillDef>();
             blastDef.skillName = "ClassicBanditBlast";
             ((ScriptableObject)blastDef).name = blastDef.skillName;
-            blastDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texBlastIcon");
+            blastDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texBlastIcon");
             blastDef.skillNameToken = "CLASSICBANDIT_BLAST_NAME";
             blastDef.skillDescriptionToken = "CLASSICBANDIT_BLAST_DESC";
             blastDef.activationState = new SerializableEntityStateType(typeof(Blast));
@@ -117,7 +117,7 @@ namespace BanditReloadedReloaded
             SkillDef lightsoutDef = SkillDef.CreateInstance<SkillDef>();
             lightsoutDef.skillName = "ClassicBanditLightsOut";
             ((ScriptableObject)lightsoutDef).name = lightsoutDef.skillName;
-            lightsoutDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texLightsOutIcon");
+            lightsoutDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texLightsOutIcon");
             lightsoutDef.skillNameToken = "CLASSICBANDIT_LIGHTSOUT_NAME";
             lightsoutDef.skillDescriptionToken = "CLASSICBANDIT_LIGHTSOUT_DESC";
             lightsoutDef.activationState = new SerializableEntityStateType(typeof(PrepLightsOut));
@@ -142,7 +142,7 @@ namespace BanditReloadedReloaded
             SkillDef standoffDef = SkillDef.CreateInstance<SkillDef>();
             standoffDef.skillName = "ClassicBanditStandoff";
             ((ScriptableObject)standoffDef).name = standoffDef.skillName;
-            standoffDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
+            standoffDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
             standoffDef.skillNameToken = "CLASSICBANDIT_STANDOFF_NAME";
             standoffDef.skillDescriptionToken = "CLASSICBANDIT_STANDOFF_DESC";
             standoffDef.activationState = new SerializableEntityStateType(typeof(ShotgunStandoff));
@@ -160,7 +160,7 @@ namespace BanditReloadedReloaded
             standoffDef.beginSkillCooldownOnSkillEnd = true;
             standoffDef.fullRestockOnAssign = true;
             standoffDef.resetCooldownTimerOnUse = false;
-            standoffDef.mustKeyPress = false;
+            standoffDef.mustKeyPress = true;
             standoffDef.keywordTokens = new string[] { "KEYWORD_SLAYER" };
             ContentAddition.AddSkillDef(standoffDef);
 
@@ -183,7 +183,7 @@ namespace BanditReloadedReloaded
             SkillDef smokebombDef = SkillDef.CreateInstance<SkillDef>();
             smokebombDef.skillName = "ClassicBanditSmokebomb";
             ((ScriptableObject)smokebombDef).name = smokebombDef.skillName;
-            smokebombDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texSmokebombIcon");
+            smokebombDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texSmokebombIcon");
             smokebombDef.skillNameToken = "CLASSICBANDIT_SMOKEBOMB_NAME";
             smokebombDef.skillDescriptionToken = "CLASSICBANDIT_SMOKEBOMB_DESC";
             smokebombDef.activationState = new SerializableEntityStateType(typeof(Smokebomb));
@@ -208,7 +208,7 @@ namespace BanditReloadedReloaded
             SkillDef assassinateDef = SkillDef.CreateInstance<SkillDef>();
             assassinateDef.skillName = "ClassicBanditAssassinate";
             ((ScriptableObject)assassinateDef).name = assassinateDef.skillName;
-            assassinateDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texAssassinateIcon");
+            assassinateDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texAssassinateIcon");
             assassinateDef.skillNameToken = "CLASSICBANDIT_ASSASSINATE_NAME";
             assassinateDef.skillDescriptionToken = "CLASSICBANDIT_ASSASSINATE_DESC";
             assassinateDef.activationState = new SerializableEntityStateType(typeof(AssassinateCharge));
@@ -249,7 +249,7 @@ namespace BanditReloadedReloaded
             SkillDef thermiteDef = SkillDef.CreateInstance<SkillDef>();
             thermiteDef.skillName = "ClassicBanditThermite";
             ((ScriptableObject)thermiteDef).name = thermiteDef.skillName;
-            thermiteDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texThermiteIcon");
+            thermiteDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texThermiteIcon");
             thermiteDef.skillNameToken = "CLASSICBANDIT_THERMITE_NAME";
             thermiteDef.skillDescriptionToken = "CLASSICBANDIT_THERMITE_DESC";
             thermiteDef.activationState = new SerializableEntityStateType(typeof(Thermite));
@@ -274,7 +274,7 @@ namespace BanditReloadedReloaded
             SkillDef dynamiteDef = SkillDef.CreateInstance<SkillDef>();
             dynamiteDef.skillName = "ClassicBanditDynamite";
             ((ScriptableObject)dynamiteDef).name = dynamiteDef.skillName;
-            dynamiteDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texDynamiteIcon");
+            dynamiteDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texDynamiteIcon");
             dynamiteDef.skillNameToken = "CLASSICBANDIT_DYNAMITE_NAME";
             dynamiteDef.skillDescriptionToken = "CLASSICBANDIT_DYNAMITE_DESC";
             dynamiteDef.activationState = new SerializableEntityStateType(typeof(DynamiteToss));

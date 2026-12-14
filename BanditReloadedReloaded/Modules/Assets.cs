@@ -1,7 +1,7 @@
 ﻿using System.IO;
 using UnityEngine;
 
-namespace BanditReloadedReloaded
+namespace BanditReloadedReloaded.Modules
 {
     internal static class Assets
     {

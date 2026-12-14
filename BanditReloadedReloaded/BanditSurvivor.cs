@@ -1,6 +1,8 @@
 ﻿using BanditReloadedReloaded.Components.Dynamite;
+using BanditReloadedReloaded.Modules;
 using R2API;
 using RoR2;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -16,11 +18,6 @@ namespace BanditReloadedReloaded
         public static void Init()
         {
             GameObject sourceBodyPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/BanditBody.prefab").WaitForCompletion();
-            if (!sourceBodyPrefab)
-            {
-                Debug.LogError("failed to load banditbody!");
-                return;
-            }
 
             ClassicBanditBodyPrefab = PrefabAPI.InstantiateClone(sourceBodyPrefab, "ClassicBanditBody", true);
             ClassicBanditBodyPrefab.AddComponent<HidePistolMesh>();
@@ -34,7 +31,7 @@ namespace BanditReloadedReloaded
                 body.bodyColor = ClassicBanditColor;
                 body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
                 body.subtitleNameToken = "CLASSICBANDIT_BODY_SUBTITLE";
-                body.portraitIcon = Assets.mainAssetBundle.LoadAsset<Texture>("texClassicBanditIcon");
+                body.portraitIcon = Modules.Assets.mainAssetBundle.LoadAsset<Texture>("texClassicBanditIcon");
                 body.defaultCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/BanditCrosshair.prefab").WaitForCompletion();
                 body.baseMaxHealth = 110f;
                 body.levelMaxHealth = 33f;
@@ -51,6 +48,8 @@ namespace BanditReloadedReloaded
             "ClassicBanditMonsterMaster", true);
             master.GetComponent<CharacterMaster>().bodyPrefab = ClassicBanditBodyPrefab;
             ContentAddition.AddMaster(master);
+
+            InitializeSkins();
 
             ModelLocator modelLocator = ClassicBanditBodyPrefab.GetComponent<ModelLocator>();
             if (modelLocator && modelLocator.modelTransform)
@@ -74,6 +73,23 @@ namespace BanditReloadedReloaded
             ClassicBanditSurvivorDef.desiredSortPosition = 3.001f; //riiiiiiight after bandit2
 
             ContentAddition.AddSurvivorDef(ClassicBanditSurvivorDef);
+        }
+
+        private static void InitializeSkins()
+        {
+            GameObject model = ClassicBanditBodyPrefab.GetComponentInChildren<ModelLocator>().modelTransform.gameObject;
+            CharacterModel characterModel = model.GetComponent<CharacterModel>();
+
+            ModelSkinController skinController = model.GetComponent<ModelSkinController>();
+            ChildLocator childLocator = model.GetComponent<ChildLocator>();
+
+            CharacterModel.RendererInfo[] defaultRendererinfos = characterModel.baseRendererInfos;
+            // we wanna keep in the skindef that already exists, but just change the icon
+            // reason we're rebuilding the whole thing is because Eventually™ i'm adding the mastery reskin from reloaded
+            List<SkinDef> skins = new List<SkinDef>(skinController.skins);
+            skins[0].icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texClassicBanditSkinDefault");
+            skins[0].nameToken = "CLASSICBANDIT_SKIN_DEFAULT";
+            skinController.skins = skins.ToArray();
         }
     }
 }

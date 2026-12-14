@@ -4,7 +4,8 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//BIG TODOS: add alt skills, forced's IDRS, scepter support when that gets recompiled 
+//big guppy todos: add dynamite projectile ghost, refactor BanditSurvivor.cs
+//medium guppy todos: forced's IDRS, scepter support when that gets recompiled
 //little guppy todos: set up logbook lore(if i decide to?), add survariants compat
 namespace BanditReloadedReloaded
 {
@@ -23,7 +24,7 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.4.0";
+        public const string PluginVersion = "0.4.1";
 
         public void Awake()
         {
@@ -33,7 +34,7 @@ namespace BanditReloadedReloaded
             Buffs.RegisterBuffs();
             DamageTypes.Initialize();
             Hooks.AddHooks();
-            Assets.Initialize();
+            Modules.Assets.Initialize();
             BanditSurvivor.Init();
             SkillSetup.Init(BanditSurvivor.ClassicBanditBodyPrefab);
 

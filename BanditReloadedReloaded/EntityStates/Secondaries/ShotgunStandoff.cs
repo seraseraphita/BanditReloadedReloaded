@@ -102,7 +102,7 @@ namespace BanditReloadedReloaded.EntityStates.Secondaries
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.Skill;
+            return InterruptPriority.PrioritySkill;
         }
     }
 }
