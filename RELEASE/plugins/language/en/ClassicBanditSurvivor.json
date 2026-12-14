@@ -6,6 +6,8 @@
 	"CLASSICBANDIT_OUTRO_FAILURE": "..and so he vanished, a desperado to the bitter end.",
 	"CLASSICBANDIT_BODY_DESCRIPTION" : "The Classic Bandit is a hit-and-run survivor who uses dirty tricks to assassinate his targets.<color=#CCD3E0> <style=cSub>\r\n\r\n< ! > Dump your Blast shots all at once for heavy burst damage!\r\n\r\n< ! > Killing an enemy with Lights Out refreshes your skill cooldowns and refills your Primary ammo so you can chain takedowns.\r\n\r\n< ! > Use Smokebomb to either run away or to stun many enemies at once.\r\n\r\n< ! > Soften targets with Thermite Bomb to set up easy Lights Out resets!\r\n\r\n",
 	
+	"CLASSICBANDIT_SKIN_DEFAULT": "Default",
+	
 	"CLASSICBANDIT_BLAST_NAME": "Blast",
 	"CLASSICBANDIT_BLAST_DESC": "<style=cIsUtility>Rapid</style>. Fire a slug for <style=cIsDamage>260% damage</style>. Can hold up to 8 bullets.",
 	
