@@ -5,7 +5,7 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace BanditReloadedReloaded.EntityStates.Secondaries.LightsOut
+namespace EntityStates.BanditReloadedReloaded
 {
     public class FireLightsOut : BaseState
     {

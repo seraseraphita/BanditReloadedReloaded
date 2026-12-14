@@ -1,5 +1,4 @@
-﻿using BanditReloadedReloaded;
-using BanditReloadedReloaded.Components.Dynamite;
+﻿using BanditReloadedReloaded.Components.Dynamite;
 using RoR2;
 using RoR2.Projectile;
 using System;

@@ -5,7 +5,6 @@ using UnityEngine.AddressableAssets;
 
 namespace EntityStates.BanditReloadedReloaded
 {
-
     public class Scatter : BaseState
     {
         public static GameObject effectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/MuzzleflashBanditPistol.prefab").WaitForCompletion();

@@ -6,8 +6,7 @@ using RoR2.UI;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace BanditReloadedReloaded.EntityStates.Secondaries.LightsOut
-{
+namespace EntityStates.BanditReloadedReloaded
     public class PrepLightsOut : BaseState
     {
         public static float baseDuration = 0.7f;

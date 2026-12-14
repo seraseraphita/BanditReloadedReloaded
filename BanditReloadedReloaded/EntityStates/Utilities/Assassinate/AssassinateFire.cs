@@ -17,7 +17,6 @@ namespace EntityStates.BanditReloadedReloaded
         public static float maxSelfKnockback = -3600f;
         public static float range = 2000f;
         public static float maxSpread = 0f;
-
         public static float baseDuration = 0.8f;
         public static float recoil = 3f;
 

@@ -4,9 +4,8 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace BanditReloadedReloaded.EntityStates.Secondaries
+namespace EntityStates.BanditReloadedReloaded
 {
-
     public class ShotgunStandoff : BaseState
     {
         public static GameObject effectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/MuzzleflashBanditPistol.prefab").WaitForCompletion();

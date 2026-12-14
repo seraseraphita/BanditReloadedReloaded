@@ -2,7 +2,6 @@
 using BanditReloadedReloaded.Modules;
 
 namespace BanditReloadedReloaded.Modules
-
 {
     internal class LanguageTokens
     {

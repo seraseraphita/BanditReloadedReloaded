@@ -34,4 +34,10 @@
         <PackageReference Include="RoR2BepInExPack" Version="*" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Reference Include="ShaderSwapper">
+	    <HintPath>libs\ShaderSwapper.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
 </Project>

@@ -6,30 +6,16 @@ using UnityEngine.Networking;
 
 namespace EntityStates.BanditReloadedReloaded
 {
-
     public class Smokebomb : BaseState
     {
         public static float duration = 3f;
-
         public static float minimumStateDuration = 0.3f;
-
-        public static string startCloakSoundString = "Play_bandit_shift_land";
-
-        public static string stopCloakSoundString = "Play_bandit_shift_end";
-
         public static GameObject smokescreenEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2SmokeBomb.prefab").WaitForCompletion();
-
         public static Material destealthMaterial = Addressables.LoadAssetAsync<Material>("RoR2/Base/Bandit2/matDestealth.mat").WaitForCompletion();
-
         public static float damageCoefficient = 2f;
-
         public static float radius = 12f;
-
         public static float forceMagnitude = 800f;
-
         private float stopwatch;
-
-
         private Animator animator;
 
         public override void OnEnter()

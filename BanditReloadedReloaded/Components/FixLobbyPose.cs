@@ -1,13 +1,17 @@
 ﻿using UnityEngine;
-public class FixLobbyPose : MonoBehaviour
+namespace BanditReloadedReloaded
 {
-    private void Start()
+    public class FixLobbyPose : MonoBehaviour
     {
-        Animator animator = GetComponentInChildren<Animator>();
-        if (animator)
+        private void Start()
         {
-            animator.SetFloat("aimPitchCycle", 0.5f);
-            animator.SetFloat("aimYawCycle", 0.5f);
+            Animator animator = GetComponentInChildren<Animator>();
+            if (animator)
+            {
+                animator.SetFloat("aimPitchCycle", 0.5f);
+                animator.SetFloat("aimYawCycle", 0.5f);
+            }
         }
     }
+
 }

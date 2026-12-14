@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace BanditReloadedReloaded.Components.Dynamite
 {
-
         public class AssignDynamiteTeamFilter : MonoBehaviour
         {
             public bool fired = false;

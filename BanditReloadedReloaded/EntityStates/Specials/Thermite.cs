@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace EntityStates.BanditReloadedReloaded
 {
-
     public class Thermite : BaseState
     {
         public static GameObject effectPrefab;
