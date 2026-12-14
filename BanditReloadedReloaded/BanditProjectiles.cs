@@ -52,6 +52,8 @@ namespace BanditReloadedReloaded
 
             ProjectileController pc = ClassicBanditDynamite.GetComponent<ProjectileController>();
             pc.allowPrediction = false;
+            pc.ghostPrefabAddress = default;
+            //pc.ghostPrefab = dynamiteGhost;
 
             UnityEngine.Object.Destroy(ClassicBanditDynamite.GetComponent<MineProximityDetonator>());
 

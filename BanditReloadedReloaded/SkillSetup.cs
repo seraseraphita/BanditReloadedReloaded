@@ -1,7 +1,5 @@
-﻿using BanditReloadedReloaded.EntityStates.Secondaries;
-using BanditReloadedReloaded.EntityStates.Secondaries.LightsOut;
+﻿using EntityStates.BanditReloadedReloaded;
 using EntityStates;
-using EntityStates.BanditReloadedReloaded;
 using R2API;
 using R2API.Utils;
 using RoR2;
@@ -142,7 +140,7 @@ namespace BanditReloadedReloaded
             SkillDef standoffDef = SkillDef.CreateInstance<SkillDef>();
             standoffDef.skillName = "ClassicBanditStandoff";
             ((ScriptableObject)standoffDef).name = standoffDef.skillName;
-            standoffDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
+            standoffDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texStandoffIcon");
             standoffDef.skillNameToken = "CLASSICBANDIT_STANDOFF_NAME";
             standoffDef.skillDescriptionToken = "CLASSICBANDIT_STANDOFF_DESC";
             standoffDef.activationState = new SerializableEntityStateType(typeof(ShotgunStandoff));

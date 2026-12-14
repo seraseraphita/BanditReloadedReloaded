@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 
 namespace EntityStates.BanditReloadedReloaded
+{
     public class PrepLightsOut : BaseState
     {
         public static float baseDuration = 0.7f;

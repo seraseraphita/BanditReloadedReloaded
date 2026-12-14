@@ -10,6 +10,8 @@ Moffein - Made the original. Helped with coding, guidance on skill balance and d
 
 Kooby - Skill icons from BanditReloaded.
 
-FORCED_REASSEMBLY - The Testing Piggy. IDRS 
+FORCED_REASSEMBLY - The Testing Piggy. IDRS.
+
+Glad - Standoff skill icon.
 
 Timesweeper - Giving me a pointer on how to fix the lobby pose.
