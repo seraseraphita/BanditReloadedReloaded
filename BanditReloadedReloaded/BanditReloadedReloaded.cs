@@ -4,7 +4,7 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//big guppy todos: add dynamite projectile ghost, refactor BanditSurvivor.cs
+//big guppy todos: add dynamite projectile ghost, add mastery skin from reloaded, refactor BanditSurvivor.cs
 //medium guppy todos: forced's IDRS, scepter support when that gets recompiled
 //little guppy todos: set up logbook lore(if i decide to?), add survariants compat
 namespace BanditReloadedReloaded
