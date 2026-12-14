@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 309781065
+CRC: 1680381795
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 8e882a1f6d5061ef89397179b2954e52
+    Hash: a686bac0e3c56edab1bae924f0c1fdd9
   TypeTreeHash:
     serializedVersion: 2
     Hash: c21d61fe394c58399df3c6fb5c7c99b3
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 8e882a1f6d5061ef89397179b2954e52
+    Hash: a686bac0e3c56edab1bae924f0c1fdd9
 HashAppended: 0
 ClassTypes:
 - Class: 28
@@ -19,6 +19,7 @@ ClassTypes:
 SerializeReferenceClassIdentifiers: []
 Assets:
 - Assets/Resources/texDynamiteIcon.png
+- Assets/Resources/texAssassinateIcon.png
 - Assets/Resources/texLightsOutIcon.png
 - Assets/Resources/texClassicBanditIcon.png
 - Assets/Resources/texThermiteIcon.png

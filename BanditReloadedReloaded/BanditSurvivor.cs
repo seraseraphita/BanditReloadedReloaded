@@ -71,7 +71,7 @@ namespace BanditReloadedReloaded
             ClassicBanditSurvivorDef.outroFlavorToken = "CLASSICBANDIT_OUTRO_FLAVOR";
             ClassicBanditSurvivorDef.mainEndingEscapeFailureFlavorToken = "CLASSICBANDIT_OUTRO_FAILURE";
             ClassicBanditSurvivorDef.primaryColor = ClassicBanditColor;
-            ClassicBanditSurvivorDef.desiredSortPosition = 100f;
+            ClassicBanditSurvivorDef.desiredSortPosition = 3.001f; //riiiiiiight after bandit2
 
             ContentAddition.AddSurvivorDef(ClassicBanditSurvivorDef);
         }

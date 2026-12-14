@@ -1,16 +1,23 @@
-﻿using BanditReloadedReloaded.Components.Dynamite;
-using UnityEngine.Networking;
+﻿using BanditReloadedReloaded;
+using BanditReloadedReloaded.Components.Dynamite;
 using RoR2;
 using RoR2.Projectile;
+using System;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
+using static R2API.DamageAPI;
 
 
 namespace BanditReloadedReloaded
 {
     internal static class Hooks
     {
+        private static GameObject skullEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2KillEffect.prefab").WaitForCompletion();
         internal static void AddHooks()
         {
             On.RoR2.HealthComponent.TakeDamage += HealthComponent_TakeDamage;
+            RoR2.GlobalEventManager.onCharacterDeathGlobal += GlobalEventManager_onCharacterDeathGlobal;
         }
 
         private static void HealthComponent_TakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig, HealthComponent self, DamageInfo damageInfo)
@@ -52,9 +59,9 @@ namespace BanditReloadedReloaded
                             pie.blastRadius *= 1.5f;
 
                             ProjectileDamage pd = self.gameObject.GetComponent<ProjectileDamage>();
-                        if (pd)
-                        {
-                            pd.damage *= 2f;
+                            if (pd)
+                            {
+                                pd.damage *= 2f;
 
 
                                 //Transfer damageType to explosion
@@ -78,6 +85,26 @@ namespace BanditReloadedReloaded
 
             orig(self, damageInfo);
         }
-    }
 
+        private static void GlobalEventManager_onCharacterDeathGlobal(DamageReport obj)
+        {
+            if (NetworkServer.active && obj != null && obj.attackerBody && obj.victim)
+            {
+                if (obj.damageInfo.HasModdedDamageType(DamageTypes.ClassicBanditBuffOnKill))
+
+                {
+                    EffectManager.SpawnEffect(skullEffect, new EffectData
+                    {
+                        origin = obj.damageInfo.position
+                    }, true);
+                    int currentBuffs = obj.attackerBody.GetBuffCount(Buffs.standoffBuff);
+                    if (currentBuffs > 0) obj.attackerBody.ClearTimedBuffs(Buffs.standoffBuff);
+                    for (int i = 0; i < Math.Min(currentBuffs + 1, 5); i++)
+                    {
+                        obj.attackerBody.AddTimedBuff(Buffs.standoffBuff, 20f);
+                    }
+                }
+            }
+        }
+    }
 }

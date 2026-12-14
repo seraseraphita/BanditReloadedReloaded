@@ -1,9 +1,10 @@
 ﻿using EntityStates;
+using R2API;
 using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace EntityStates.BanditReloadedReloaded
+namespace BanditReloadedReloaded.EntityStates.Secondaries
 {
 
     public class ShotgunStandoff : BaseState
@@ -11,12 +12,14 @@ namespace EntityStates.BanditReloadedReloaded
         public static GameObject effectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/MuzzleflashBanditPistol.prefab").WaitForCompletion();
         public static GameObject hitEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/HitsparkBandit.prefab").WaitForCompletion();
         public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
-        public static float baseDuration = 0.625f;
-        public static float baseMinDuration = 0.4f;
+        public static float baseDuration = 1.1f;
+        public static float firePercentTime = 0.5f / 1.1f;
         public static float damageCoefficient = 0.7f;
-        public static string attackSoundString = "Play_commando_M1";
+        public static string attackSoundString = "Play_captain_m1_shootWide";
         public static float spreadBloomValue = 0.5f;
+        private float fireTime;
         private float duration;
+        private bool hasFired;
         private static int FireShotgunStateHash = Animator.StringToHash("FireShotgun");
         private static int FireShotgunParamHash = Animator.StringToHash("FireShotgun.playbackRate");
         private bool buttonReleased;
@@ -24,10 +27,22 @@ namespace EntityStates.BanditReloadedReloaded
         public override void OnEnter()
         {
             base.OnEnter();
-            AddRecoil(-1f, -2f, -0.5f, 0.5f);
             duration = baseDuration / attackSpeedStat;
+            fireTime = firePercentTime * duration;
+            Util.PlaySound("Play_bandit_M2_load", base.gameObject);
+            StartAimMode(base.GetAimRay());
+        }
+
+        private void Fire()
+        {
+            if (hasFired)
+            {
+                return;
+            }
+            hasFired = true;
+
+            AddRecoil(-1f, -2f, -0.5f, 0.5f);
             Ray aimRay = base.GetAimRay();
-            StartAimMode(aimRay);
             Util.PlaySound(attackSoundString, base.gameObject);
             PlayAnimation("Gesture, Additive", FireShotgunStateHash, FireShotgunParamHash, duration * 1.1f);
             PlayAnimation("Gesture, Override", FireShotgunStateHash, FireShotgunParamHash, duration * 1.1f);
@@ -56,7 +71,9 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.isCrit = Util.CheckRoll(critStat, base.characterBody.master);
                 bulletAttack.HitEffectNormal = false;
                 bulletAttack.radius = 0.3f;
-                bulletAttack.damageType = DamageTypeCombo.GenericSecondary | DamageType.BonusToLowHealth | DamageType.ResetCooldownsOnKill; //temp, replace with standoff
+                bulletAttack.stopperMask = LayerIndex.world.mask;
+                bulletAttack.damageType = DamageTypeCombo.GenericSecondary | DamageType.BonusToLowHealth;
+                bulletAttack.AddModdedDamageType(DamageTypes.ClassicBanditBuffOnKill);
                 bulletAttack.Fire();
             }
             base.characterBody.AddSpreadBloom(spreadBloomValue);
@@ -70,19 +87,21 @@ namespace EntityStates.BanditReloadedReloaded
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            buttonReleased |= !base.inputBank.skill1.down;
-            if (base.fixedAge >= duration && base.isAuthority)
+
+            if (fixedAge >= fireTime)
+            {
+                Fire();
+            }
+
+            if (fixedAge >= duration && isAuthority)
             {
                 outer.SetNextStateToMain();
+                return;
             }
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            if (buttonReleased && base.fixedAge >= duration)
-            {
-                return InterruptPriority.Any;
-            }
             return InterruptPriority.Skill;
         }
     }

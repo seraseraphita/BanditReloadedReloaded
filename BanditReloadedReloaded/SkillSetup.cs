@@ -1,4 +1,5 @@
-﻿using BanditReloadedReloaded.EntityStates.Secondaries.LightsOut;
+﻿using BanditReloadedReloaded.EntityStates.Secondaries;
+using BanditReloadedReloaded.EntityStates.Secondaries.LightsOut;
 using EntityStates;
 using EntityStates.BanditReloadedReloaded;
 using R2API;
@@ -19,6 +20,7 @@ namespace BanditReloadedReloaded
 
             ContentAddition.AddEntityState<PrepLightsOut>(out _);
             ContentAddition.AddEntityState<FireLightsOut>(out _);
+            ContentAddition.AddEntityState<ShotgunStandoff>(out _);
 
             ContentAddition.AddEntityState<Smokebomb>(out _);
             ContentAddition.AddEntityState<AssassinateCharge>(out _);
@@ -137,9 +139,35 @@ namespace BanditReloadedReloaded
             lightsoutDef.keywordTokens = new string[] { "KEYWORD_SLAYER" };
             ContentAddition.AddSkillDef(lightsoutDef);
 
+            SkillDef standoffDef = SkillDef.CreateInstance<SkillDef>();
+            standoffDef.skillName = "ClassicBanditStandoff";
+            ((ScriptableObject)standoffDef).name = standoffDef.skillName;
+            standoffDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texScatterIcon");
+            standoffDef.skillNameToken = "CLASSICBANDIT_STANDOFF_NAME";
+            standoffDef.skillDescriptionToken = "CLASSICBANDIT_STANDOFF_DESC";
+            standoffDef.activationState = new SerializableEntityStateType(typeof(ShotgunStandoff));
+            standoffDef.activationStateMachineName = "Weapon";
+            standoffDef.interruptPriority = InterruptPriority.Skill;
+            standoffDef.baseRechargeInterval = 7f;
+            standoffDef.baseMaxStock = 1;
+            standoffDef.rechargeStock = 1;
+            standoffDef.requiredStock = 1;
+            standoffDef.stockToConsume = 1;
+            standoffDef.isCombatSkill = true;
+            standoffDef.cancelSprintingOnActivation = true;
+            standoffDef.canceledFromSprinting = false;
+            standoffDef.forceSprintDuringState = false;
+            standoffDef.beginSkillCooldownOnSkillEnd = true;
+            standoffDef.fullRestockOnAssign = true;
+            standoffDef.resetCooldownTimerOnUse = false;
+            standoffDef.mustKeyPress = false;
+            standoffDef.keywordTokens = new string[] { "KEYWORD_SLAYER" };
+            ContentAddition.AddSkillDef(standoffDef);
+
             secondaryFamily.variants = new SkillFamily.Variant[]
             {
-                new SkillFamily.Variant { skillDef = lightsoutDef }
+                new SkillFamily.Variant { skillDef = lightsoutDef },
+                new SkillFamily.Variant { skillDef = standoffDef }
             };
 
             sk.secondary.SetFieldValue("_skillFamily", secondaryFamily);
@@ -180,7 +208,7 @@ namespace BanditReloadedReloaded
             SkillDef assassinateDef = SkillDef.CreateInstance<SkillDef>();
             assassinateDef.skillName = "ClassicBanditAssassinate";
             ((ScriptableObject)assassinateDef).name = assassinateDef.skillName;
-            assassinateDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texLightsOutIcon");
+            assassinateDef.icon = Assets.mainAssetBundle.LoadAsset<Sprite>("texAssassinateIcon");
             assassinateDef.skillNameToken = "CLASSICBANDIT_ASSASSINATE_NAME";
             assassinateDef.skillDescriptionToken = "CLASSICBANDIT_ASSASSINATE_DESC";
             assassinateDef.activationState = new SerializableEntityStateType(typeof(AssassinateCharge));
