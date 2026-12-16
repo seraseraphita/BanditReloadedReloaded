@@ -49,11 +49,16 @@ namespace BanditReloadedReloaded
 
             ClassicBanditDynamite = PrefabAPI.InstantiateClone(sourceDynamite, "ClassicBanditDynamite", true);
 
+            GameObject dynamiteExplosionEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/OmniExplosionVFX.prefab").WaitForCompletion();
+
+            GameObject dynamiteGhost = Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("DynamiteBundle");
+            dynamiteGhost.layer = LayerIndex.noCollision.mask;
+            dynamiteGhost.AddComponent<ProjectileGhostController>();
 
             ProjectileController pc = ClassicBanditDynamite.GetComponent<ProjectileController>();
             pc.allowPrediction = false;
             pc.ghostPrefabAddress = default;
-            //pc.ghostPrefab = dynamiteGhost;
+            pc.ghostPrefab = dynamiteGhost;
 
             UnityEngine.Object.Destroy(ClassicBanditDynamite.GetComponent<MineProximityDetonator>());
 
@@ -71,6 +76,7 @@ namespace BanditReloadedReloaded
             pie.destroyOnEnemy = true;
             pie.destroyOnWorld = false;
             pie.falloffModel = RoR2.BlastAttack.FalloffModel.None;
+            pie.impactEffect = dynamiteExplosionEffect;
             pie.blastProcCoefficient = 1f;
             pie.timerAfterImpact = true;
             pie.lifetimeAfterImpact = 1f;

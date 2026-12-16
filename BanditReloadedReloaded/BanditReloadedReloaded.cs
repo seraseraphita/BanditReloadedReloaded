@@ -4,7 +4,7 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//big guppy todos: add dynamite projectile ghost, add mastery skin from reloaded
+//big guppy todos: add cut mastery skin from reloaded
 //medium guppy todos: forced's IDRS, scepter support when that gets recompiled
 //little guppy todos: set up logbook lore(if i decide to?), add survariants compat
 namespace BanditReloadedReloaded
@@ -25,17 +25,17 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.4.1";
+        public const string PluginVersion = "0.5.0";
 
         public void Awake()
         {
-            Files.Init(Info);                          
+            Files.Init(Info);
+            Modules.Assets.Initialize();
             LanguageTokens.RegisterLanguageTokens();
             BanditProjectiles.RegisterProjectiles();
             Buffs.RegisterBuffs();
             DamageTypes.Initialize();
             Hooks.AddHooks();
-            Modules.Assets.Initialize();
             BanditSurvivor.Init();
             SkillSetup.Init(BanditSurvivor.ClassicBanditBodyPrefab);
 

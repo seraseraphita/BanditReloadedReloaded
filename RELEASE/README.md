@@ -1,6 +1,8 @@
 # BanditReloadedReloaded
 
-Bandit Reloaded: Reloaded. Rewritten from scratch, kit based off of the unreleased [BanditClassicReloaded](https://github.com/Moffein/BanditClassicReloaded_EarlyAccess/tree/master) for pre-Scorched Acres
+Bandit Reloaded: Reloaded. Rewritten from scratch, kit based off of the unreleased [BanditClassicReloaded](https://github.com/Moffein/BanditClassicReloaded_EarlyAccess/tree/master) for pre-Scorched Acres.
+
+[![](https://imgur.com/a/6BaEJWt.png)]()
 
 # Credits
 

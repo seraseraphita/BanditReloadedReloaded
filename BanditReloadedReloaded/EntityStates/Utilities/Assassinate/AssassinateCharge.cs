@@ -21,7 +21,7 @@ namespace EntityStates.BanditReloadedReloaded
             base.PlayAnimation("Gesture, Additive", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
             base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
             this.hasFinishedCharging = false; 
-            this.chargePlayID = Util.PlaySound("Play_item_use_lighningArm", base.gameObject);
+            this.chargePlayID = Util.PlaySound("Play_MULT_m1_snipe_charge", base.gameObject);
         }
 
         public override void FixedUpdate()
