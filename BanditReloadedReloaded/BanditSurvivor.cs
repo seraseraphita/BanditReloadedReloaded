@@ -17,6 +17,20 @@ namespace BanditReloadedReloaded
 
         public static void Init()
         {
+            BodySetup();
+
+            //this is so fucking lazy even down to this just randomly being pasted in here i should do better. i will not however
+            GameObject master = PrefabAPI.InstantiateClone(
+            Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/CommandoMonsterMaster.prefab").WaitForCompletion(),
+            "ClassicBanditMonsterMaster", true);
+            master.GetComponent<CharacterMaster>().bodyPrefab = ClassicBanditBodyPrefab;
+            ContentAddition.AddMaster(master);
+
+            InitializeSkins();
+            InitializeSurvivorDef();
+        }
+        private static void BodySetup()
+        {
             GameObject sourceBodyPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/BanditBody.prefab").WaitForCompletion();
 
             ClassicBanditBodyPrefab = PrefabAPI.InstantiateClone(sourceBodyPrefab, "ClassicBanditBody", true);
@@ -26,7 +40,6 @@ namespace BanditReloadedReloaded
 
 
             CharacterBody body = ClassicBanditBodyPrefab.GetComponent<CharacterBody>();
-            if (body)
             {
                 body.bodyColor = ClassicBanditColor;
                 body.baseNameToken = "CLASSICBANDIT_BODY_NAME";
@@ -39,20 +52,9 @@ namespace BanditReloadedReloaded
                 body.levelRegen = 0.2f;
                 body.preferredPodPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/SurvivorPod/SurvivorPod.prefab").WaitForCompletion();
             }
-
             ContentAddition.AddBody(ClassicBanditBodyPrefab);
 
-            //this is so fucking lazy even down to this just randomly being pasted in here i should do better. i will not however
-            GameObject master = PrefabAPI.InstantiateClone(
-            Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/CommandoMonsterMaster.prefab").WaitForCompletion(),
-            "ClassicBanditMonsterMaster", true);
-            master.GetComponent<CharacterMaster>().bodyPrefab = ClassicBanditBodyPrefab;
-            ContentAddition.AddMaster(master);
-
-            InitializeSkins();
-
             ModelLocator modelLocator = ClassicBanditBodyPrefab.GetComponent<ModelLocator>();
-            if (modelLocator && modelLocator.modelTransform)
             {
                 ClassicBanditDisplayPrefab = PrefabAPI.InstantiateClone(modelLocator.modelTransform.gameObject, "ClassicBanditDisplay", false);
                 UnityEngine.Object.DestroyImmediate(ClassicBanditDisplayPrefab.GetComponent<AimAnimator>());
@@ -60,19 +62,6 @@ namespace BanditReloadedReloaded
                 ClassicBanditDisplayPrefab.AddComponent<FixLobbyPose>();
                 modelLocator.modelBaseTransform.localPosition += new Vector3(0f, 0.1f, 0f); //without this, his feet clip thru the floor ingame... but with it, they do on the lobby pose.
             }
-
-            ClassicBanditSurvivorDef = ScriptableObject.CreateInstance<SurvivorDef>();
-            ClassicBanditSurvivorDef.cachedName = "ClassicBandit";
-            ClassicBanditSurvivorDef.bodyPrefab = ClassicBanditBodyPrefab;
-            ClassicBanditSurvivorDef.displayPrefab = ClassicBanditDisplayPrefab;
-            ClassicBanditSurvivorDef.displayNameToken = "CLASSICBANDIT_BODY_NAME";
-            ClassicBanditSurvivorDef.descriptionToken = "CLASSICBANDIT_BODY_DESCRIPTION";
-            ClassicBanditSurvivorDef.outroFlavorToken = "CLASSICBANDIT_OUTRO_FLAVOR";
-            ClassicBanditSurvivorDef.mainEndingEscapeFailureFlavorToken = "CLASSICBANDIT_OUTRO_FAILURE";
-            ClassicBanditSurvivorDef.primaryColor = ClassicBanditColor;
-            ClassicBanditSurvivorDef.desiredSortPosition = 3.001f; //riiiiiiight after bandit2
-
-            ContentAddition.AddSurvivorDef(ClassicBanditSurvivorDef);
         }
 
         private static void InitializeSkins()
@@ -90,6 +79,22 @@ namespace BanditReloadedReloaded
             skins[0].icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texClassicBanditSkinDefault");
             skins[0].nameToken = "CLASSICBANDIT_SKIN_DEFAULT";
             skinController.skins = skins.ToArray();
+        }
+        private static void InitializeSurvivorDef()
+        {
+
+            ClassicBanditSurvivorDef = ScriptableObject.CreateInstance<SurvivorDef>();
+            ClassicBanditSurvivorDef.cachedName = "ClassicBandit";
+            ClassicBanditSurvivorDef.bodyPrefab = ClassicBanditBodyPrefab;
+            ClassicBanditSurvivorDef.displayPrefab = ClassicBanditDisplayPrefab;
+            ClassicBanditSurvivorDef.displayNameToken = "CLASSICBANDIT_BODY_NAME";
+            ClassicBanditSurvivorDef.descriptionToken = "CLASSICBANDIT_BODY_DESCRIPTION";
+            ClassicBanditSurvivorDef.outroFlavorToken = "CLASSICBANDIT_OUTRO_FLAVOR";
+            ClassicBanditSurvivorDef.mainEndingEscapeFailureFlavorToken = "CLASSICBANDIT_OUTRO_FAILURE";
+            ClassicBanditSurvivorDef.primaryColor = ClassicBanditColor;
+            ClassicBanditSurvivorDef.desiredSortPosition = 3.001f; //riiiiiiight after bandit2
+
+            ContentAddition.AddSurvivorDef(ClassicBanditSurvivorDef);
         }
     }
 }

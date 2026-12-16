@@ -6,11 +6,8 @@ namespace BanditReloadedReloaded
         private void Start()
         {
             Animator animator = GetComponentInChildren<Animator>();
-            if (animator)
-            {
-                animator.SetFloat("aimPitchCycle", 0.5f);
-                animator.SetFloat("aimYawCycle", 0.5f);
-            }
+            animator.SetFloat("aimPitchCycle", 0.5f);
+            animator.SetFloat("aimYawCycle", 0.5f);
         }
     }
 
