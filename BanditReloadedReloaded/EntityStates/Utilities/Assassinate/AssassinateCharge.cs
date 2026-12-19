@@ -54,9 +54,8 @@ namespace EntityStates.BanditReloadedReloaded
         public override void OnExit()
         {
             AkSoundEngine.StopPlayingID(this.chargePlayID);
-            base.OnExit();
-
             if (this.chargeEffect) this.chargeEffect.SetActive(false);
+            base.OnExit();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

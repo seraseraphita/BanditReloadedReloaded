@@ -9,7 +9,7 @@
 	"CLASSICBANDIT_SKIN_DEFAULT": "Default",
 	
 	"CLASSICBANDIT_BLAST_NAME": "Blast",
-	"CLASSICBANDIT_BLAST_DESC": "<style=cIsUtility>Rapid</style>. Fire a slug for <style=cIsDamage>260% damage</style>. Can hold up to 8 bullets.",
+	"CLASSICBANDIT_BLAST_DESC": "<style=cIsUtility>Rapid</style>. Fire a slug for <style=cIsDamage>240% damage</style>. Can hold up to 8 bullets.",
 	
 	"CLASSICBANDIT_SCATTER_NAME": "Scatter",
 	"CLASSICBANDIT_SCATTER_DESC": "<style=cIsUtility>Rapid</style>. Fire a volley of flechettes for <style=cIsDamage>7x70%</style>. Can hold up to 6 bullets.",

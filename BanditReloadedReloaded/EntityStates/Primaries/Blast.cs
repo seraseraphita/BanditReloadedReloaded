@@ -12,7 +12,7 @@ namespace EntityStates.BanditReloadedReloaded
         public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
         public static float baseMaxDuration = 0.2f;
         public static float baseMinDuration = 0.05f;
-        public static float damageCoefficient = 2.6f;
+        public static float damageCoefficient = 2.4f;
         public static string attackSoundString = "Play_bandit_M1_shot";
         public static float spreadBloomValue = 0.35f;
         private float maxDuration;
@@ -61,11 +61,6 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.Fire();
             }
             base.characterBody.AddSpreadBloom(spreadBloomValue);
-        }
-
-        public override void OnExit()
-        {
-            base.OnExit();
         }
 
         public override void FixedUpdate()

@@ -4,8 +4,8 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//big guppy todos: add cut mastery skin from reloaded
-//medium guppy todos: forced's IDRS, scepter support when that gets recompiled
+//big guppy todos: fix idle state machines
+//medium guppy todos: IDRS, when scepter gets uploaded add support for that
 //little guppy todos: set up logbook lore(if i decide to?), add survariants compat
 namespace BanditReloadedReloaded
 {

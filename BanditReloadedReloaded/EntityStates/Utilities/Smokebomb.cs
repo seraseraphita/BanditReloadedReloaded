@@ -99,7 +99,7 @@ namespace EntityStates.BanditReloadedReloaded
                 animator.SetLayerWeight(layerIndex, 1f);
                 animator.PlayInFixedTime("LightImpact", layerIndex, 0f);
             }
-            if (NetworkServer.active)
+            if (isAuthority)
             {
                 BlastAttack blastAttack = new BlastAttack();
                 blastAttack.attacker = base.gameObject;

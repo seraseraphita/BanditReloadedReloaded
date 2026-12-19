@@ -17,7 +17,6 @@ namespace EntityStates.BanditReloadedReloaded
         public static float damageCoefficient = 0.7f;
         public static string attackSoundString = "Play_captain_m1_shootWide";
         public static float spreadBloomValue = 0.5f;
-        private float fireTime;
         private float duration;
         private bool hasFired;
         private static int FireShotgunStateHash = Animator.StringToHash("FireShotgun");
@@ -27,22 +26,10 @@ namespace EntityStates.BanditReloadedReloaded
         public override void OnEnter()
         {
             base.OnEnter();
-            duration = baseDuration / attackSpeedStat;
-            fireTime = firePercentTime * duration;
-            Util.PlaySound("Play_bandit_M2_load", base.gameObject);
-            StartAimMode(base.GetAimRay());
-        }
-
-        private void Fire()
-        {
-            if (hasFired)
-            {
-                return;
-            }
-            hasFired = true;
-
             AddRecoil(-1f, -2f, -0.5f, 0.5f);
+            duration = baseDuration / attackSpeedStat;
             Ray aimRay = base.GetAimRay();
+            StartAimMode(aimRay);
             Util.PlaySound(attackSoundString, base.gameObject);
             PlayAnimation("Gesture, Additive", FireShotgunStateHash, FireShotgunParamHash, duration * 1.1f);
             PlayAnimation("Gesture, Override", FireShotgunStateHash, FireShotgunParamHash, duration * 1.1f);
@@ -87,22 +74,16 @@ namespace EntityStates.BanditReloadedReloaded
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-
-            if (fixedAge >= fireTime)
-            {
-                Fire();
-            }
-
-            if (fixedAge >= duration && isAuthority)
+            buttonReleased |= !base.inputBank.skill1.down;
+            if (base.fixedAge >= duration && base.isAuthority)
             {
                 outer.SetNextStateToMain();
-                return;
             }
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.PrioritySkill;
+            return InterruptPriority.Skill;
         }
     }
 }

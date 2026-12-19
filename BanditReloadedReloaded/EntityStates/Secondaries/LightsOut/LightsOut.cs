@@ -35,7 +35,11 @@ namespace EntityStates.BanditReloadedReloaded
             {
                 EffectManager.SimpleMuzzleFlash(effectPrefab, base.gameObject, muzzleName, transmit: false);
             }
-            if (base.isAuthority)
+            var hide = GetComponent<HidePistolMesh>();
+            if (hide)
+            {
+                hide.HidePistolAfterDelay(0.5f);
+                if (base.isAuthority)
             {
                 BulletAttack obj = new BulletAttack
                 {
@@ -60,19 +64,15 @@ namespace EntityStates.BanditReloadedReloaded
                 obj.damageType.damageSource = DamageSource.Secondary;
                 obj.smartCollision = true;
                 obj.Fire();
-                var hide = GetComponent<HidePistolMesh>();
-                if (hide)
-                {
-                    hide.HidePistolAfterDelay(0f);
                 }
             }
         }
 
         public override void OnExit()
         {
-            base.OnExit();
             PlayAnimation("Gesture, Additive", "Empty 0");
             PlayAnimation("Gesture, Override", "Empty 0");
+            base.OnExit();
         }
 
         public override void FixedUpdate()

@@ -1,0 +1,750 @@
+{
+    "bodyName": "ClassicBanditBody",
+    "skinName": "",
+    "itemGroups": [
+        {
+            "name": "BarrierOnOverHeal",
+            "rules": [
+                {
+                    "guid": "5cde779e1f3abb94692a3dde2b98c92b",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.13369,
+                        "y": 0.13369,
+                        "z": 0.13369
+                    },
+                    "localPos": {
+                        "x": 0.02056,
+                        "y": 0.1559,
+                        "z": -0.03343
+                    },
+                    "localAngles": {
+                        "x": 82.65249,
+                        "y": 45.586,
+                        "z": 64.69789
+                    },
+                    "childName": "LowerArmR",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "EliteHauntedEquipment",
+            "rules": [
+                {
+                    "guid": "f75c662c5bc0d744d8919219eeba482d",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.04832,
+                        "y": 0.04832,
+                        "z": 0.04832
+                    },
+                    "localPos": {
+                        "x": -0.00232,
+                        "y": 0.30494,
+                        "z": -0.06335
+                    },
+                    "localAngles": {
+                        "x": 302.7811,
+                        "y": 180.878,
+                        "z": 178.6288
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "BossDamageBonus",
+            "rules": [
+                {
+                    "guid": "a848fe91f7b09934cb886bb77bb06b2c",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.42904,
+                        "y": 0.42904,
+                        "z": 0.42904
+                    },
+                    "localPos": {
+                        "x": -0.05161,
+                        "y": -0.06907,
+                        "z": -0.48293
+                    },
+                    "localAngles": {
+                        "x": 84.88017,
+                        "y": 21.87261,
+                        "z": 114.786
+                    },
+                    "childName": "MuzzleShotgun",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "ArtifactKey",
+            "rules": [
+                {
+                    "guid": "a10d9c99a3b1af7459d9e6cfd4146b38",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.09862,
+                        "y": 0.09862,
+                        "z": 0.09862
+                    },
+                    "localPos": {
+                        "x": 0.03407,
+                        "y": 0.06776,
+                        "z": 0.05765
+                    },
+                    "localAngles": {
+                        "x": 16.84448,
+                        "y": 83.06268,
+                        "z": 277.3009
+                    },
+                    "childName": "UpperArmL",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "SecondarySkillMagazine",
+            "rules": [
+                {
+                    "guid": "aacdc80b52226914caa00e52ce898b27",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.06156,
+                        "y": 0.06156,
+                        "z": 0.06156
+                    },
+                    "localPos": {
+                        "x": -0.00299,
+                        "y": -0.20306,
+                        "z": -0.66682
+                    },
+                    "localAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "childName": "MuzzleShotgun",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "LunarTrinket",
+            "rules": [
+                {
+                    "guid": "c94dcaf4e7a7ba440bc4cb86bcaa7894",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.55753,
+                        "y": 0.55753,
+                        "z": 0.55753
+                    },
+                    "localPos": {
+                        "x": -0.01122,
+                        "y": -0.02266,
+                        "z": -0.02237
+                    },
+                    "localAngles": {
+                        "x": 62.15017,
+                        "y": 346.3778,
+                        "z": 140.6646
+                    },
+                    "childName": "HandL",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "FlatHealth",
+            "rules": [
+                {
+                    "guid": "e797f69db5604d54f945074504223268",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.08855,
+                        "y": 0.08855,
+                        "z": 0.08658
+                    },
+                    "localPos": {
+                        "x": 0.00905,
+                        "y": 0.32967,
+                        "z": 0.14905
+                    },
+                    "localAngles": {
+                        "x": 303.4745,
+                        "y": 352.1424,
+                        "z": 14.1527
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "Cleanse",
+            "rules": [
+                {
+                    "guid": "672164b0b110f744a85e10f649d4ade5",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.13252,
+                        "y": 0.13252,
+                        "z": 0.13252
+                    },
+                    "localPos": {
+                        "x": 0,
+                        "y": 0.00007,
+                        "z": -0.22569
+                    },
+                    "localAngles": {
+                        "x": 0,
+                        "y": 180,
+                        "z": 0
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "KillEliteFrenzy",
+            "rules": [
+                {
+                    "guid": "15a1f0a852dbcb146a3b6f0fbdf6595f",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.39815,
+                        "y": 0.39815,
+                        "z": 0.39815
+                    },
+                    "localPos": {
+                        "x": -0.00005,
+                        "y": 0.15467,
+                        "z": -0.00928
+                    },
+                    "localAngles": {
+                        "x": 332.9276,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "LightningStrikeOnHit",
+            "rules": [
+                {
+                    "guid": "056d5b55d3ef61441b1f904ab6546ac3",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.44982,
+                        "y": 0.44982,
+                        "z": 0.44982
+                    },
+                    "localPos": {
+                        "x": -0.09131,
+                        "y": 0.08608,
+                        "z": 0.10854
+                    },
+                    "localAngles": {
+                        "x": 294.3063,
+                        "y": 319.1171,
+                        "z": 33.19572
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "FireballsOnHit",
+            "rules": [
+                {
+                    "guid": "e7a42090ea02cbf4bb41c3ed7b2abb7d",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.02106,
+                        "y": 0.02106,
+                        "z": 0.02106
+                    },
+                    "localPos": {
+                        "x": -0.1318,
+                        "y": 0.08349,
+                        "z": 0.11955
+                    },
+                    "localAngles": {
+                        "x": 15.07438,
+                        "y": 308.0186,
+                        "z": 356.0067
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "RepeatHeal",
+            "rules": [
+                {
+                    "guid": "6e2ac6fdade7da3448d7ac1ca4b6ede4",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.24763,
+                        "y": 0.95784,
+                        "z": 0.21664
+                    },
+                    "localPos": {
+                        "x": -0.00117,
+                        "y": 0.1823,
+                        "z": -0.00907
+                    },
+                    "localAngles": {
+                        "x": 328.3333,
+                        "y": 359.6738,
+                        "z": 0.23655
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "SlowOnHit",
+            "rules": [
+                {
+                    "guid": "f3b149e8a2c2acf48b8c0bf570b260ee",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.20989,
+                        "y": 0.20989,
+                        "z": 0.20989
+                    },
+                    "localPos": {
+                        "x": -0.09203,
+                        "y": 0.03691,
+                        "z": 0.17327
+                    },
+                    "localAngles": {
+                        "x": 357.7224,
+                        "y": 261.9772,
+                        "z": 356.541
+                    },
+                    "childName": "ThighL",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "DeathMark",
+            "rules": [
+                {
+                    "guid": "69d7a4489f448c948bc5f9d9f53688b5",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.08278,
+                        "y": 0.08514,
+                        "z": 0.06583
+                    },
+                    "localPos": {
+                        "x": 0.00309,
+                        "y": 0.21029,
+                        "z": -0.02575
+                    },
+                    "localAngles": {
+                        "x": 278.9507,
+                        "y": 177.111,
+                        "z": 183.2602
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "MonstersOnShrineUse",
+            "rules": [
+                {
+                    "guid": "a32c3833d03e193409036e3b0bbbf939",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.09365,
+                        "y": 0.09365,
+                        "z": 0.09365
+                    },
+                    "localPos": {
+                        "x": 0.12857,
+                        "y": 0.13141,
+                        "z": -0.21651
+                    },
+                    "localAngles": {
+                        "x": 14.18868,
+                        "y": 260.3549,
+                        "z": 20.66388
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "ExtraLife",
+            "rules": [
+                {
+                    "guid": "e24f4f7b75a9dbf41bcf5322fd832a74",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.23526,
+                        "y": 0.23526,
+                        "z": 0.23526
+                    },
+                    "localPos": {
+                        "x": -0.13108,
+                        "y": 0.17589,
+                        "z": -0.17681
+                    },
+                    "localAngles": {
+                        "x": 355.81,
+                        "y": 200.8615,
+                        "z": 340.2938
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "Gateway",
+            "rules": [
+                {
+                    "guid": "7a2364ab498b346439da793b8c0218a5",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.17907,
+                        "y": 0.17907,
+                        "z": 0.17907
+                    },
+                    "localPos": {
+                        "x": -0.24633,
+                        "y": -0.02803,
+                        "z": 0.01029
+                    },
+                    "localAngles": {
+                        "x": 359.3929,
+                        "y": 108.191,
+                        "z": 268.5132
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "CrippleWard",
+            "rules": [
+                {
+                    "guid": "c0a50e27e3c1278438e2aaa27b37ad8c",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.58577,
+                        "y": 0.58577,
+                        "z": 0.58577
+                    },
+                    "localPos": {
+                        "x": 0.1192,
+                        "y": -0.05925,
+                        "z": -0.24392
+                    },
+                    "localAngles": {
+                        "x": 0,
+                        "y": 344.052,
+                        "z": 1.72703
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "RoboBallBuddy",
+            "rules": [
+                {
+                    "guid": "4dbdf294620cac746a4d606e5d32d356",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+                        "x": 0.17386,
+                        "y": 0.17386,
+                        "z": 0.17386
+                    },
+                    "localPos": {
+                        "x": 0.13302,
+                        "y": 0.31603,
+                        "z": -0.22878
+                    },
+                    "localAngles": {
+                        "x": 68.39404,
+                        "y": 180,
+                        "z": 180
+                    },
+                    "childName": "Chest",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+		    {
+            "name": "EliteAurelioniteEquipment",
+            "rules": [
+                {
+                    "guid": "38d7ef1adcce0dc44ab443812a8ee569",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 0.3,
+						"y": 0.3,
+						"z": 0.3
+                    },
+                    "localPos": {
+						"x": -0.00489,
+						"y": 0.37544,
+						"z": 0.06003
+                    },
+                    "localAngles": {
+						"x": 324.5189,
+						"y": 359.6924,
+						"z": 0.17466
+                    },
+                    "childName": "Head",
+                    "childPath": "",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+		        {
+            "name": "ImmuneToDebuff",
+            "rules": [
+                {
+                    "guid": "0fd92e594f831aa47951ec81da34d733",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 0.6,
+						"y": 0.6,
+						"z": 0.6
+                    },
+                    "localPos": {
+						"x": 0.06562,
+						"y": 0.20234,
+						"z": 0.00979
+                    },
+                    "localAngles": {
+						"x": 351.8456,
+						"y": 60.83574,
+						"z": 206.7323
+                    },
+                    "childName": "UpperArmR",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+				        {
+            "name": "CloverVoid",
+            "rules": [
+                {
+                    "guid": "4b01bfc247a812a499e5635ed753f952",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 1,
+						"y": 1,
+						"z": 1
+                    },
+                    "localPos": {
+						"x": 0.079,
+						"y": 0.338,
+						"z": -0.051
+                    },
+                    "localAngles": {
+						"x": 11.25082,
+						"y": 130.5756,
+						"z": 20.83571
+                    },
+                    "childName": "Head",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+						        {
+            "name": "AttackSpeedPerNearbyAllyOrEnemy",
+            "rules": [
+                {
+                    "guid": "688f39f740c080248bd0a2c6a87b3c30",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 1,
+						"y": 1,
+						"z": 1
+                    },
+                    "localPos": {
+						"x": -0.13506,
+						"y": 0.31656,
+						"z": 0.25231
+                    },
+                    "localAngles": {
+						"x": 343.0702,
+						"y": 0.40817,
+						"z": 0.14895
+                    },
+                    "childName": "Head",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+								        {
+            "name": "CritAtLowerElevation",
+            "rules": [
+                {
+                    "guid": "041850aa4097ef844886ed801a5e2cc6",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 0.15,
+						"y": 0.15,
+						"z": 0.15
+                    },
+                    "localPos": {
+						"x": 0.20783,
+						"y": -0.00013,
+						"z": -0.00001
+                    },
+                    "localAngles": {
+						"x": 11.68249,
+						"y": 77.42152,
+						"z": 171.4632
+                    },
+                    "childName": "Pelvis",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        },
+        {
+            "name": "JumpDamageStrike",
+            "rules": [
+                {
+                    "guid": "3d9fb67952d984b4aaf533692f303ba0",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 0.4,
+						"y": 0.4,
+						"z": 0.4
+                    },
+                    "localPos": {
+						"x": 0.01323,
+						"y": -0.02706,
+						"z": -0.0294
+                    },
+                    "localAngles": {
+						"x": 1.87642,
+						"y": 359.9056,
+						"z": 182.4996
+                    },
+                    "childName": "FootL",
+                    "limbMask": 0,
+                    "ruleType": 0
+                },
+                {
+                    "guid": "3d9fb67952d984b4aaf533692f303ba0",
+                    "assetBundle": "",
+                    "assetPath": "",
+                    "localScale": {
+						"x": 0.4,
+						"y": 0.4,
+						"z": 0.4
+                    },
+                    "localPos": {
+						"x": -0.02072,
+						"y": -0.03477,
+						"z": -0.01792
+                    },
+                    "localAngles": {
+						"x": 2.30465,
+						"y": 0.05024,
+						"z": 179.8778
+                    },
+                    "childName": "FootR",
+                    "limbMask": 0,
+                    "ruleType": 0
+                }
+            ]
+        }
+    ],
+    "keyItemGroups": []
+}

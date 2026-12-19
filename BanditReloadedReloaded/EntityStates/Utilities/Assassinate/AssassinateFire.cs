@@ -94,12 +94,6 @@ namespace EntityStates.BanditReloadedReloaded
 
             base.characterBody.AddSpreadBloom(2f);
         }
-
-        public override void OnExit()
-        {
-            base.OnExit();
-        }
-
         public override void FixedUpdate()
         {
             base.FixedUpdate();
