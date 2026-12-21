@@ -62,6 +62,11 @@ namespace BanditReloadedReloaded
                 ClassicBanditDisplayPrefab.AddComponent<FixLobbyPose>();
                 modelLocator.modelBaseTransform.localPosition += new Vector3(0f, 0.1f, 0f); //without this, his feet clip thru the floor ingame... but with it, they do on the lobby pose.
             }
+
+            //fix infinite freeze 
+            EntityStateMachine weaponMachine = EntityStateMachine.FindByCustomName(ClassicBanditBodyPrefab, "Weapon");
+            SetStateOnHurt hurt = ClassicBanditBodyPrefab.GetComponent<SetStateOnHurt>();
+            hurt.idleStateMachine[0] = weaponMachine;
         }
 
         private static void InitializeSkins()
