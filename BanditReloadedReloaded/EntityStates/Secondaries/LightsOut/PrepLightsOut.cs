@@ -13,7 +13,6 @@ namespace EntityStates.BanditReloadedReloaded
         public static float baseDuration = 0.7f;
         public static GameObject chargePrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/ChargeBanditPistol.prefab").WaitForCompletion();
         public static GameObject specialCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/Bandit2CrosshairPrepRevolver.prefab").WaitForCompletion();
-        public static string prepSoundString = "Play_bandit2_R_load";
         private GameObject chargeEffect;
         private float duration;
         private ChildLocator childLocator;
@@ -38,12 +37,11 @@ namespace EntityStates.BanditReloadedReloaded
         {
             base.OnEnter();
             duration = baseDuration / attackSpeedStat;
-            PlayAnimation("Gesture, Additive", PrepRevolverStateHash, PrepRevolverParamHash, duration);
-            PlayAnimation("Gesture, Override", PrepRevolverStateHash, PrepRevolverParamHash, duration);
-            Util.PlaySound(prepSoundString, base.gameObject);
-            if ((bool)specialCrosshairPrefab)
+            SetAnimations();
+            PlayPrepSound();
+            if (specialCrosshairPrefab)
             {
-                crosshairOverrideRequest = CrosshairUtils.RequestOverrideForBody(base.characterBody, specialCrosshairPrefab, CrosshairUtils.OverridePriority.Skill);
+                SetCrosshair();
             }
             Transform modelTransform = GetModelTransform();
             if ((bool)modelTransform)
@@ -83,6 +81,21 @@ namespace EntityStates.BanditReloadedReloaded
             }
         }
 
+        public virtual void SetAnimations()
+        {
+            PlayAnimation("Gesture, Additive", PrepRevolverStateHash, PrepRevolverParamHash, duration);
+            PlayAnimation("Gesture, Override", PrepRevolverStateHash, PrepRevolverParamHash, duration);
+        }
+        public virtual void SetCrosshair()
+        {
+            crosshairOverrideRequest = CrosshairUtils.RequestOverrideForBody(base.characterBody, specialCrosshairPrefab, CrosshairUtils.OverridePriority.Skill);
+        }
+
+        public virtual void PlayPrepSound()
+        {
+            Util.PlaySound("Play_bandit2_R_load", base.gameObject);
+        }
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -91,7 +104,7 @@ namespace EntityStates.BanditReloadedReloaded
                 bool inputReleased = inputBank ? !inputBank.skill2.down : true;
                 if (inputReleased)
                 {
-                    outer.SetNextState(new FireLightsOut());
+                    SetNextRevolverState();
                     return;
                 }
             }
@@ -100,6 +113,11 @@ namespace EntityStates.BanditReloadedReloaded
             {
                 characterBody.SetAimTimer(0.1f);
             }
+        }
+
+        public virtual void SetNextRevolverState()
+        {
+            outer.SetNextState(new FireLightsOut());
         }
 
         public override void OnExit()

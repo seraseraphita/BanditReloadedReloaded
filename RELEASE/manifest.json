@@ -1,6 +1,6 @@
 {
   "name": "BanditReloadedReloaded",
-  "version_number": "0.5.0",
+  "version_number": "0.6.0",
   "website_url": "https://github.com/seraseraphita/BanditReloadedReloaded",
   "description": "Revival of the unused Early-Access era Bandit, separate from the vanilla Bandit!",
   "dependencies": [

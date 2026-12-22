@@ -18,6 +18,7 @@ namespace BanditReloadedReloaded
 
             ContentAddition.AddEntityState<PrepLightsOut>(out _);
             ContentAddition.AddEntityState<FireLightsOut>(out _);
+            ContentAddition.AddEntityState<PrepShotgunStandoff>(out _);
             ContentAddition.AddEntityState<ShotgunStandoff>(out _);
 
             ContentAddition.AddEntityState<Smokebomb>(out _);
@@ -143,7 +144,7 @@ namespace BanditReloadedReloaded
             standoffDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texStandoffIcon");
             standoffDef.skillNameToken = "CLASSICBANDIT_STANDOFF_NAME";
             standoffDef.skillDescriptionToken = "CLASSICBANDIT_STANDOFF_DESC";
-            standoffDef.activationState = new SerializableEntityStateType(typeof(ShotgunStandoff));
+            standoffDef.activationState = new SerializableEntityStateType(typeof(PrepShotgunStandoff));
             standoffDef.activationStateMachineName = "Weapon";
             standoffDef.interruptPriority = InterruptPriority.Skill;
             standoffDef.baseRechargeInterval = 7f;

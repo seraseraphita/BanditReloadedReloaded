@@ -86,6 +86,7 @@ namespace EntityStates.BanditReloadedReloaded
                     procChainMask = default(ProcChainMask),
                     procCoefficient = 1f,
                     falloffModel = BulletAttack.FalloffModel.None,
+                    stopperMask = LayerIndex.world.mask,
                     maxDistance = AssassinateFire.range
                 };
                 bullet.damageType.damageSource = DamageSource.Utility;

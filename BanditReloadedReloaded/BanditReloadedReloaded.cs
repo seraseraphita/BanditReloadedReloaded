@@ -4,8 +4,8 @@ using R2API;
 using R2API.Utils;
 using RoR2;
 using UnityEngine;
-//big guppy todos: add standoff delay
-//medium guppy todos: IDRS, when scepter gets uploaded add support for that
+//big guppy todos: when scepter gets uploaded add support for that
+//medium guppy todos: IDRS
 //little guppy todos: set up logbook lore(if i decide to?), add survariants compat
 namespace BanditReloadedReloaded
 {
@@ -25,7 +25,7 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.5.1";
+        public const string PluginVersion = "0.6.0";
 
         public void Awake()
         {
