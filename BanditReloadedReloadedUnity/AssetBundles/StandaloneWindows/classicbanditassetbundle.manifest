@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 2161318134
+CRC: 2492172714
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 5b5ce15842ac41de1d6796fb3bdde2e3
+    Hash: 98f60986428bb4af1f698afde8e96cd3
   TypeTreeHash:
     serializedVersion: 2
-    Hash: a7a21288fe2bd6ae3724c7054e7a1302
+    Hash: 27813dccfd1f39fadbec8c3596d40577
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 5b5ce15842ac41de1d6796fb3bdde2e3
+    Hash: 98f60986428bb4af1f698afde8e96cd3
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -28,12 +28,29 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 48
   Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 47e4c74861e95a64c81b6f7050913122, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
 - Class: 213
   Script: {instanceID: 0}
-SerializeReferenceClassIdentifiers: []
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: ChildLocator/NameTransformPair
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
 Assets:
 - Assets/Resources/texStandoffIcon.png
 - Assets/Resources/texDynamiteIcon.png
+- Assets/Prefabs/UI/crosshairChargeRifle.prefab
 - Assets/Resources/texAssassinateIcon.png
 - Assets/Resources/texClassicBanditSkinDefault.png
 - Assets/Resources/texLightsOutIcon.png

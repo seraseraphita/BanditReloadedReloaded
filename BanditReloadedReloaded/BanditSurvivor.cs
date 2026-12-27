@@ -2,6 +2,7 @@
 using BanditReloadedReloaded.Modules;
 using R2API;
 using RoR2;
+using RoR2.UI;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -13,6 +14,7 @@ namespace BanditReloadedReloaded
         public static GameObject ClassicBanditBodyPrefab;
         public static GameObject ClassicBanditDisplayPrefab;
         public static SurvivorDef ClassicBanditSurvivorDef;
+        public static GameObject AssassinateCrosshairPrefab;
         public static Color ClassicBanditColor = new Color(0.8039216f, 0.482352942f, 0.843137264f);
 
         public static void Init()
@@ -26,6 +28,7 @@ namespace BanditReloadedReloaded
             master.GetComponent<CharacterMaster>().bodyPrefab = ClassicBanditBodyPrefab;
             ContentAddition.AddMaster(master);
 
+            AssassinateCrosshairPrefab = BuildChargeRifleCrosshair();
             InitializeSkins();
             InitializeSurvivorDef();
         }
@@ -68,7 +71,18 @@ namespace BanditReloadedReloaded
             SetStateOnHurt hurt = ClassicBanditBodyPrefab.GetComponent<SetStateOnHurt>();
             hurt.idleStateMachine[0] = weaponMachine;
         }
+        private static GameObject BuildChargeRifleCrosshair()
+        {
+            GameObject crosshairPrefab = Modules.Assets.mainAssetBundle.LoadAsset<UnityEngine.GameObject>("crosshairChargeRifle.prefab").InstantiateClone("AssassinateCrosshair", false);
+            crosshairPrefab.AddComponent<HudElement>();
 
+            CrosshairController cc = crosshairPrefab.AddComponent<CrosshairController>();
+            cc.maxSpreadAngle = 0f;
+
+            crosshairPrefab.AddComponent<CrosshairChargeController>();
+
+            return crosshairPrefab;
+        }
         private static void InitializeSkins()
         {
             GameObject model = ClassicBanditBodyPrefab.GetComponentInChildren<ModelLocator>().modelTransform.gameObject;
@@ -79,7 +93,7 @@ namespace BanditReloadedReloaded
 
             CharacterModel.RendererInfo[] defaultRendererinfos = characterModel.baseRendererInfos;
             // we wanna keep in the skindef that already exists, but just change the icon
-            // reason we're rebuilding the whole thing is because Eventually™ i'm adding the mastery reskin from reloaded
+            //adding in new skins isn't really realistic
             List<SkinDef> skins = new List<SkinDef>(skinController.skins);
             skins[0].icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texClassicBanditSkinDefault");
             skins[0].nameToken = "CLASSICBANDIT_SKIN_DEFAULT";

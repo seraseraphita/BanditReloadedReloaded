@@ -13,11 +13,10 @@ namespace EntityStates.BanditReloadedReloaded
         public static GameObject hitEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Bandit2/HitsparkBandit2Pistol.prefab").WaitForCompletion();
         public static GameObject tracerEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/TracerBanditShotgun.prefab").WaitForCompletion();
         public static float baseDuration = 0.5f;
-        public static float damageCoefficient = 0.7f;
+        public static float damageCoefficient = 1f;
         public static string attackSoundString = "Play_captain_m1_shootWide";
         public static float spreadBloomValue = 0.5f;
         private float duration;
-        private bool hasFired;
         private static int FireShotgunStateHash = Animator.StringToHash("FireShotgun");
         private static int FireShotgunParamHash = Animator.StringToHash("FireShotgun.playbackRate");
         private bool buttonReleased;
@@ -46,7 +45,7 @@ namespace EntityStates.BanditReloadedReloaded
                 bulletAttack.aimVector = aimRay.direction;
                 bulletAttack.minSpread = 2.5f;
                 bulletAttack.maxSpread = base.characterBody.spreadBloomAngle;
-                bulletAttack.bulletCount = 7;
+                bulletAttack.bulletCount = 6;
                 bulletAttack.procCoefficient = 0.6f;
                 bulletAttack.damage = this.damageStat * damageCoefficient;
                 bulletAttack.force = 200;

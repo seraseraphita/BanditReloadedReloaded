@@ -1,17 +1,21 @@
-﻿using EntityStates;
+﻿using BanditReloadedReloaded;
+using EntityStates;
 using RoR2;
+using RoR2.UI;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace EntityStates.BanditReloadedReloaded
 {
     public class AssassinateCharge : BaseSkillState
     {
         public static float baseChargeDuration = 1.5f;
-
+        public static GameObject CrosshairOverride = BanditSurvivor.AssassinateCrosshairPrefab;
         private float chargeDuration;
         private uint chargePlayID;
         private bool hasFinishedCharging;
         private GameObject chargeEffect;
+        private CrosshairUtils.OverrideRequest crosshairOverrideRequest;
 
         public override void OnEnter()
         {
@@ -20,6 +24,7 @@ namespace EntityStates.BanditReloadedReloaded
             this.chargeDuration = AssassinateCharge.baseChargeDuration / this.attackSpeedStat;
             base.PlayAnimation("Gesture, Additive", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
             base.PlayAnimation("Gesture, Override", "FireShotgun", "FireShotgun.playbackRate", this.chargeDuration * 1.5f);
+            crosshairOverrideRequest = CrosshairUtils.RequestOverrideForBody(base.characterBody, CrosshairOverride, CrosshairUtils.OverridePriority.Skill);
             this.hasFinishedCharging = false; 
             this.chargePlayID = Util.PlaySound("Play_MULT_m1_snipe_charge", base.gameObject);
         }
@@ -46,7 +51,7 @@ namespace EntityStates.BanditReloadedReloaded
             }
         }
 
-        protected float CalcCharge()
+        public float CalcCharge()
         {
             return Mathf.Clamp01(base.fixedAge / this.chargeDuration);
         }
@@ -56,6 +61,10 @@ namespace EntityStates.BanditReloadedReloaded
             AkSoundEngine.StopPlayingID(this.chargePlayID);
             if (this.chargeEffect) this.chargeEffect.SetActive(false);
             base.OnExit();
+            if (this.crosshairOverrideRequest != null)
+            {
+                this.crosshairOverrideRequest.Dispose();
+            }
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

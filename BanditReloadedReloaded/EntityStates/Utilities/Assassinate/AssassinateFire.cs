@@ -40,7 +40,7 @@ namespace EntityStates.BanditReloadedReloaded
 
         public void ApplySelfKnockback()
         {
-            if (base.isAuthority && base.characterBody && base.characterMotor && !base.characterMotor.isGrounded)
+            if (base.isAuthority && base.characterBody && base.characterMotor)
             {
                 if (base.characterMotor.velocity.y < 0f) base.characterMotor.velocity.y = 0f;
                 base.characterMotor.ApplyForce(Mathf.Lerp(minSelfKnockback, maxSelfKnockback, charge) * base.GetAimRay().direction, true, false);
@@ -80,7 +80,7 @@ namespace EntityStates.BanditReloadedReloaded
                     isCrit = isCrit,
                     radius = 1f,
                     smartCollision = true,
-                    damageType = DamageType.Generic,
+                    damageType = DamageTypeCombo.GenericUtility | DamageType.Generic,
                     spreadPitchScale = 0.5f,
                     spreadYawScale = 0.5f,
                     procChainMask = default(ProcChainMask),
