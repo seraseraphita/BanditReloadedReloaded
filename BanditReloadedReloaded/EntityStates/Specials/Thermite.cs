@@ -31,7 +31,7 @@ namespace EntityStates.BanditReloadedReloaded
             if (isAuthority)
             {
                 characterMotor.velocity = new Vector3(characterMotor.velocity.x, Mathf.Max(characterMotor.velocity.y, 6), characterMotor.velocity.z);   //Bandit2 FireShiv Shorthop Velocity = 6
-                ProjectileManager.instance.FireProjectileWithoutDamageType(projectilePrefab, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), base.gameObject, damageStat * damageCoefficient, 0f, Util.CheckRoll(critStat, base.characterBody.master));
+                ProjectileManager.instance.FireProjectileWithoutDamageType(projectilePrefab, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), base.gameObject, damageStat * GetDamageCoefficient(), 0f, Util.CheckRoll(critStat, base.characterBody.master));
             }
             if (characterMotor && !characterMotor.isGrounded)
             {
@@ -41,6 +41,11 @@ namespace EntityStates.BanditReloadedReloaded
 
             }
             Util.PlaySound("Play_engi_M2_throw", gameObject);
+        }
+
+        protected virtual float GetDamageCoefficient()
+        {
+            return damageCoefficient;
         }
 
         public override void FixedUpdate()

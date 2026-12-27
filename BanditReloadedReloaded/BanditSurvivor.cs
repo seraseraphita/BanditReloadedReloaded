@@ -1,9 +1,11 @@
 ﻿using BanditReloadedReloaded.Components.Dynamite;
-using BanditReloadedReloaded.Modules;
+using AncientScepter;
 using R2API;
 using RoR2;
+using RoR2.Skills;
 using RoR2.UI;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
