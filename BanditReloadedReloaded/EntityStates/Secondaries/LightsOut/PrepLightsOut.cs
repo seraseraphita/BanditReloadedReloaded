@@ -1,7 +1,5 @@
-﻿using BanditReloadedReloaded;
-using EntityStates;
-using RoR2;
-using RoR2.AsyncManagement;
+﻿using RoR2;
+using BanditReloadedReloaded.Components;
 using RoR2.UI;
 using UnityEngine;
 using UnityEngine.AddressableAssets;

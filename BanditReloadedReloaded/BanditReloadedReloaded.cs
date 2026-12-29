@@ -1,10 +1,7 @@
 using BanditReloadedReloaded.Modules;
 using BepInEx;
-using R2API;
 using R2API.Utils;
-using RoR2;
-using UnityEngine;
-//big guppy todos: scepter support
+//big guppy todos: none!
 //medium guppy todos: IDRS
 //little guppy todos: set up logbook lore(if i decide to?), add survariants compat
 namespace BanditReloadedReloaded
@@ -25,7 +22,7 @@ namespace BanditReloadedReloaded
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "seraseraphita";
         public const string PluginName = "BanditReloadedReloaded";
-        public const string PluginVersion = "0.7.0";
+        public const string PluginVersion = "1.0.0";
 
         public void Awake()
         {

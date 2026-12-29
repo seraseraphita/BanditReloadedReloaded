@@ -1,4 +1,5 @@
-﻿using EntityStates;
+﻿using BanditReloadedReloaded;
+using EntityStates;
 using RoR2;
 using RoR2.Projectile;
 using System;
@@ -31,14 +32,22 @@ namespace EntityStates.BanditReloadedReloaded
                     characterMotor.velocity = new Vector3(characterMotor.velocity.x, Mathf.Max(characterMotor.velocity.y, 6), characterMotor.velocity.z);   //Bandit2 FireShiv Shorthop Velocity = 6
                 }
 
-                ProjectileManager.instance.FireProjectile(projectilePrefab,
+                ProjectileManager.instance.FireProjectile(GetProjectilePrefab(),
                     aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), base.gameObject,
-                    damageStat * damageCoefficient, 0f, RollCrit(),
+                    damageStat * GetDamageCoefficient(), 0f, RollCrit(),
                     DamageColorIndex.Default, null, -1f,
                     (DamageTypeCombo)DamageType.IgniteOnHit | DamageSource.Special);
             }
         }
+        protected virtual float GetDamageCoefficient()
+        {
+            return damageCoefficient;
+        }
 
+        protected virtual GameObject GetProjectilePrefab()
+        {
+            return projectilePrefab;
+        }
         public override void FixedUpdate()
         {
             base.FixedUpdate();

@@ -1,4 +1,5 @@
 ﻿using BanditReloadedReloaded.Components.Dynamite;
+using BanditReloadedReloaded.Components;
 using EntityStates.BanditReloadedReloaded;
 using R2API;
 using RoR2;
@@ -14,15 +15,18 @@ namespace BanditReloadedReloaded
         {
             CreateThermite();
             CreateDynamite();
+            CreateDynamiteSticks();
+            CreateScepterDynamite();
         }
 
         public static GameObject ClassicBanditThermite;
         public static GameObject ClassicBanditDynamite;
+        public static GameObject ClassicBanditDynamiteSticks;
+        public static GameObject ClassicBanditScepterDynamite;
 
         private static void CreateThermite()
         {
             GameObject sourceThermite = Addressables.LoadAssetAsync<GameObject>("RoR2/Junk/Bandit/Thermite.prefab").WaitForCompletion();
-            if (!sourceThermite) return;
 
             ClassicBanditThermite = PrefabAPI.InstantiateClone(sourceThermite, "ClassicBanditThermite", true);
 
@@ -45,7 +49,6 @@ namespace BanditReloadedReloaded
         private static void CreateDynamite()
         {
             GameObject sourceDynamite = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MageLightningboltBasic.prefab").WaitForCompletion();
-            if (!sourceDynamite) return;
 
             ClassicBanditDynamite = PrefabAPI.InstantiateClone(sourceDynamite, "ClassicBanditDynamite", true);
 
@@ -60,7 +63,7 @@ namespace BanditReloadedReloaded
             pc.ghostPrefabAddress = default;
             pc.ghostPrefab = dynamiteGhost;
 
-            UnityEngine.Object.Destroy(ClassicBanditDynamite.GetComponent<MineProximityDetonator>());
+            UnityEngine.Object.DestroyImmediate(ClassicBanditDynamite.GetComponent<MineProximityDetonator>());
 
             ClassicBanditDynamite.AddComponent<DynamiteRotation>();
 
@@ -155,6 +158,58 @@ namespace BanditReloadedReloaded
             DisableCollisionsBetweenColliders dc = go.AddComponent<DisableCollisionsBetweenColliders>();
             dc.collidersA = go.GetComponentsInChildren<Collider>();
             dc.collidersB = hbObject.GetComponents<Collider>();
+        }
+
+        private static void CreateDynamiteSticks()
+        {
+            GameObject sourceDynamiteSticks = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/CommandoGrenadeProjectile.prefab").WaitForCompletion();
+            ClassicBanditDynamiteSticks = PrefabAPI.InstantiateClone(sourceDynamiteSticks, "ClassicBanditDynamiteSticks", true);
+
+            GameObject dynamitesticksGhost = Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("DynamiteStick");
+            dynamitesticksGhost.layer = LayerIndex.noCollision.mask;
+            dynamitesticksGhost.AddComponent<ProjectileGhostController>();
+
+            ProjectileController pc = ClassicBanditDynamiteSticks.GetComponent<ProjectileController>();
+            pc.allowPrediction = false;
+            pc.ghostPrefabAddress = default;
+            pc.ghostPrefab = dynamitesticksGhost;
+
+            ProjectileImpactExplosion pie = ClassicBanditDynamiteSticks.GetComponent<ProjectileImpactExplosion>();
+            pie.destroyOnEnemy = true;
+            pie.destroyOnWorld = false;
+            pie.falloffModel = RoR2.BlastAttack.FalloffModel.None;
+            pie.blastProcCoefficient = 1f;
+            pie.timerAfterImpact = false;
+            pie.lifetime = 1.5f;
+
+            ProjectileSimple ps = ClassicBanditDynamiteSticks.GetComponent<ProjectileSimple>();
+            ps.desiredForwardSpeed = 12f;
+            R2API.ContentAddition.AddProjectile(ClassicBanditDynamiteSticks);
+        }
+        private static void CreateScepterDynamite()
+        {
+            ClassicBanditScepterDynamite = PrefabAPI.InstantiateClone(ClassicBanditDynamite, "ClassicBanditScepterDynamite", true);
+
+            GameObject dynamitescepterGhost = Modules.Assets.mainAssetBundle.LoadAsset<GameObject>("DynamiteScepterBundle");
+            dynamitescepterGhost.layer = LayerIndex.noCollision.mask;
+            dynamitescepterGhost.AddComponent<ProjectileGhostController>();
+
+            ProjectileController pc = ClassicBanditScepterDynamite.GetComponent<ProjectileController>();
+            pc.allowPrediction = false;
+            pc.ghostPrefabAddress = default;
+            pc.ghostPrefab = dynamitescepterGhost;
+
+            ProjectileImpactExplosion pie = ClassicBanditScepterDynamite.GetComponent<ProjectileImpactExplosion>();
+            pie.fireChildren = true;
+            pie.childrenProjectilePrefab = ClassicBanditDynamiteSticks;
+            pie.rangeYawDegrees = 360f;
+            pie.minPitchDegrees = 30f;
+            pie.transformSpace = ProjectileImpactExplosion.TransformSpace.World;
+            pie.childrenCount = 6;
+            pie.childrenDamageCoefficient = 1.2f / 10.5f;
+
+            R2API.ContentAddition.AddBody(ClassicBanditScepterDynamite);
+            R2API.ContentAddition.AddProjectile(ClassicBanditScepterDynamite);
         }
     }
 }

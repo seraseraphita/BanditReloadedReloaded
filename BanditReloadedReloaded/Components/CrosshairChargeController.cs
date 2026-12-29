@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine.AddressableAssets;
 using EntityStates.BanditReloadedReloaded;
 
-namespace BanditReloadedReloaded
+namespace BanditReloadedReloaded.Components
 {
     public class CrosshairChargeController : MonoBehaviour
     {

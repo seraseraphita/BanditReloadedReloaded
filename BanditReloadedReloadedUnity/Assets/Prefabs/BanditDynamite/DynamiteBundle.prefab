@@ -86,7 +86,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 10ad9311712e80c408a420832b941479, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: 0a688de62dc042149ab0f6bb051ec2a0, type: 2}
+      objectReference: {fileID: 2100000, guid: e3a403a7c9621654e97172f66d9ced13, type: 2}
     - target: {fileID: 919132149155446097, guid: 10ad9311712e80c408a420832b941479, type: 3}
       propertyPath: m_Name
       value: dynamiteMesh

@@ -28,6 +28,7 @@ namespace BanditReloadedReloaded
             ContentAddition.AddEntityState<Thermite>(out _);
             ContentAddition.AddEntityState<ThermiteScepter>(out _);
             ContentAddition.AddEntityState<DynamiteToss>(out _);
+            ContentAddition.AddEntityState<DynamiteTossScepter>(out _);
 
             SkillLocator sk = bodyPrefab.GetComponent<SkillLocator>();
             if (sk)
@@ -294,6 +295,31 @@ namespace BanditReloadedReloaded
             dynamiteDef.keywordTokens = new string[] { "KEYWORD_IGNITE" };
             ContentAddition.AddSkillDef(dynamiteDef);
 
+            SkillDef dynamiteScepterDef = SkillDef.CreateInstance<SkillDef>();
+            dynamiteScepterDef.skillName = "ClassicBanditDynamiteScepter";
+            ((ScriptableObject)dynamiteScepterDef).name = dynamiteScepterDef.skillName;
+            dynamiteScepterDef.icon = Modules.Assets.mainAssetBundle.LoadAsset<Sprite>("texDynamiteScepterIcon");
+            dynamiteScepterDef.skillNameToken = "CLASSICBANDIT_DYNAMITESCEPTER_NAME";
+            dynamiteScepterDef.skillDescriptionToken = "CLASSICBANDIT_DYNAMITESCEPTER_DESC";
+            dynamiteScepterDef.activationState = new SerializableEntityStateType(typeof(DynamiteTossScepter));
+            dynamiteScepterDef.activationStateMachineName = "Weapon";
+            dynamiteScepterDef.interruptPriority = InterruptPriority.Skill;
+            dynamiteScepterDef.baseRechargeInterval = 10f;
+            dynamiteScepterDef.baseMaxStock = 1;
+            dynamiteScepterDef.rechargeStock = 1;
+            dynamiteScepterDef.requiredStock = 1;
+            dynamiteScepterDef.stockToConsume = 1;
+            dynamiteScepterDef.isCombatSkill = true;
+            dynamiteScepterDef.cancelSprintingOnActivation = true;
+            dynamiteScepterDef.canceledFromSprinting = false;
+            dynamiteScepterDef.forceSprintDuringState = false;
+            dynamiteScepterDef.beginSkillCooldownOnSkillEnd = false;
+            dynamiteScepterDef.fullRestockOnAssign = true;
+            dynamiteScepterDef.resetCooldownTimerOnUse = false;
+            dynamiteScepterDef.mustKeyPress = false;
+            dynamiteScepterDef.keywordTokens = new string[] { "KEYWORD_IGNITE" };
+            ContentAddition.AddSkillDef(dynamiteScepterDef);
+
             specialFamily.variants = new SkillFamily.Variant[]
             {
                 new SkillFamily.Variant { skillDef = thermiteDef },
@@ -303,15 +329,17 @@ namespace BanditReloadedReloaded
             sk.special.SetFieldValue("_skillFamily", specialFamily);
             if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.DestroyedClone.AncientScepter"))
             {
-                RegisterScepter(thermiteScepterDef);
+                RegisterScepter(thermiteScepterDef, dynamiteScepterDef);
             }
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void RegisterScepter(SkillDef thermiteScepterDef)
+        private static void RegisterScepter(SkillDef thermiteScepterDef, SkillDef dynamiteScepterDef)
         {
             AncientScepter.AncientScepterItem.instance.RegisterScepterSkill(
                 thermiteScepterDef, "ClassicBanditBody", SkillSlot.Special, 0);
+            AncientScepter.AncientScepterItem.instance.RegisterScepterSkill(
+                dynamiteScepterDef, "ClassicBanditBody", SkillSlot.Special, 1);
         }
     }
 }

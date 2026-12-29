@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 
-namespace BanditReloadedReloaded
+namespace BanditReloadedReloaded.Components
 {
     [RequireComponent(typeof(ProjectileDamage), typeof(ProjectileController))]
     public class ThermiteDamageComponent : MonoBehaviour

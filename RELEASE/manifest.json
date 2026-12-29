@@ -1,8 +1,8 @@
 {
   "name": "BanditReloadedReloaded",
-  "version_number": "0.7.0",
+  "version_number": "1.0.0",
   "website_url": "https://github.com/seraseraphita/BanditReloadedReloaded",
-  "description": "Revival of the unused Early-Access era Bandit, separate from the vanilla Bandit!",
+  "description": "Adds the early-access alpha Bandit as a new survivor!",
   "dependencies": [
 	"bbepis-BepInExPack-5.4.2122",
 	"RiskofThunder-HookGenPatcher-1.2.9",

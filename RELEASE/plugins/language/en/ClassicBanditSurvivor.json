@@ -32,5 +32,7 @@
 	"CLASSICBANDIT_DYNAMITE_NAME": "Dynamite Toss",
 	"CLASSICBANDIT_DYNAMITE_DESC": "<style=cIsDamage>Ignite</style>. Throw a dynamite bundle in an arc for <style=cIsDamage>700% damage.</style> Deals double damage when shot.",
 	
+	"CLASSICBANDIT_DYNAMITESCEPTER_NAME": "Clusterbomb Toss",
+	"CLASSICBANDIT_DYNAMITESCEPTER_DESC": "<style=cIsDamage>Ignite</style>. Throw a dynamite bundle in an arc for <style=cIsDamage>1050% damage.</style> Deals double damage when shot. \n<color=#d299ff>SCEPTER: Drops bomblets for 6x120% damage.</color>",
   }
 }

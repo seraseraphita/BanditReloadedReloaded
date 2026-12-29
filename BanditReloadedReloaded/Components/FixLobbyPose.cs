@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
-namespace BanditReloadedReloaded
+
+namespace BanditReloadedReloaded.Components
 {
     public class FixLobbyPose : MonoBehaviour
     {

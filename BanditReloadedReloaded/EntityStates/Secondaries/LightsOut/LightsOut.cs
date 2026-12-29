@@ -1,5 +1,4 @@
-﻿//todo: make it so everything isnt a variable
-using BanditReloadedReloaded;
+﻿using BanditReloadedReloaded.Components;
 using EntityStates;
 using RoR2;
 using UnityEngine;

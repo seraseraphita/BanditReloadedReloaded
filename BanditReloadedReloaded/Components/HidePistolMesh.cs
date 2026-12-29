@@ -3,7 +3,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace BanditReloadedReloaded
+namespace BanditReloadedReloaded.Components
 {
     public class HidePistolMesh : MonoBehaviour
     {
